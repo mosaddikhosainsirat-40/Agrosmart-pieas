@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AgroSmart</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌱</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;700&family=Noto+Sans+Bengali:wght@400;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f1fbf4;--card:rgba(255,255,255,.78);--w:#fff;--side:rgba(255,255,255,.7);--g1:#e6f7ec;--g2:#c3ebd1;--g3:#6fd09a;--g4:#1f9d5a;--g5:#0f6b3b;--ink:#12372a;--mut:#5d7f6e;--sh:0 10px 30px rgba(31,157,90,.12);--d:4px;--b1:#b8f0cb;--b2:#cdeefc}
+body[data-theme=dark]{--bg:#0c1a13;--card:rgba(22,45,34,.8);--w:#1b3a2b;--side:rgba(14,30,22,.85);--g1:#173a28;--g2:#245039;--g5:#7fe3a9;--ink:#e3f5ea;--mut:#8fb5a0;--sh:0 10px 30px rgba(0,0,0,.35);--b1:#0f3d27;--b2:#0e2f45}
+[dir=rtl]{--d:-4px}[dir=rtl] body,[dir=rtl] input,[dir=rtl] select,[dir=rtl] button{font-family:'Noto Naskh Arabic','Segoe UI',sans-serif}
+*{box-sizing:border-box;margin:0}
+body{font-family:'Segoe UI',system-ui,sans-serif;color:var(--ink);background:var(--bg);min-height:100vh;display:flex;overflow-x:hidden;transition:background .4s}
+body:before,body:after{content:"";position:fixed;border-radius:50%;filter:blur(90px);z-index:-1;opacity:.55}
+body:before{width:420px;height:420px;background:var(--b1);top:-100px;inset-inline-end:-80px}body:after{width:380px;height:380px;background:var(--b2);bottom:-120px;inset-inline-start:120px}
+aside{width:236px;padding:22px 14px;position:sticky;top:0;height:100vh;background:var(--side);backdrop-filter:blur(14px);border-inline-end:1px solid var(--g2);display:flex;flex-direction:column;gap:6px;flex-shrink:0}
+.logo{font-weight:800;font-size:20px;display:flex;gap:10px;align-items:center;margin-bottom:16px;color:var(--g5)}
+.logo i{background:linear-gradient(135deg,var(--g3),var(--g4));width:40px;height:40px;border-radius:13px;display:grid;place-items:center;color:#fff;box-shadow:var(--sh)}
+nav a{display:flex;gap:12px;align-items:center;padding:11px 14px;border-radius:14px;color:var(--mut);font-weight:600;cursor:pointer;transition:.25s;font-size:14px}
+nav a:hover{background:var(--g1);color:var(--g5);transform:translateX(var(--d))}nav a.on{background:linear-gradient(135deg,var(--g3),var(--g4));color:#fff;box-shadow:var(--sh)}
+.badge{margin-inline-start:auto;background:#ff8f7a;color:#fff;border-radius:20px;font-size:11px;padding:1px 8px}.badge:empty{display:none}
+.side-foot{margin-top:auto;background:var(--g1);border-radius:16px;padding:14px;font-size:13px;color:var(--mut);line-height:1.6}
+main{flex:1;padding:24px 30px;min-width:0}
+header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:20px}
+h1{font-size:25px}h1 small{display:block;font-size:14px;color:var(--mut);font-weight:500;margin-top:3px}.hc{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:8px;background:var(--w);border-radius:30px;padding:8px 14px;font-size:13px;font-weight:600;box-shadow:var(--sh)}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--g4);animation:pulse 1.6s infinite}@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(31,157,90,.5)}70%,100%{box-shadow:0 0 0 7px rgba(31,157,90,0)}}
+.ibtn{width:40px;height:40px;border-radius:50%;border:none;background:var(--w);color:var(--g5);cursor:pointer;display:grid;place-items:center;box-shadow:var(--sh);transition:.25s}.ibtn:hover{transform:rotate(20deg) scale(1.08)}
+.ic{vertical-align:middle;flex-shrink:0}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.tab{padding:10px 16px;border-radius:30px;background:var(--w);border:2px solid transparent;cursor:pointer;font-weight:600;transition:.25s;font-size:14px;display:flex;gap:10px;align-items:center}
+.tab small{display:block;font-weight:400;color:var(--mut);font-size:11px}.tab:hover{transform:translateY(-2px)}.tab.on{border-color:var(--g3);background:var(--g1);color:var(--g5)}.tab.add{border:2px dashed var(--g3);background:none;color:var(--g4)}
+.grid{display:grid;gap:18px}.g4{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}.g2{grid-template-columns:2fr 1fr}.g3{grid-template-columns:repeat(auto-fit,minmax(290px,1fr))}.g11{grid-template-columns:1fr 1.4fr}
+@media(max-width:1000px){.g2,.g11{grid-template-columns:1fr}}
+@media(max-width:760px){body{flex-direction:column}aside{width:100%;height:auto;position:static;flex-direction:row;overflow-x:auto;padding:10px}nav{display:flex}.logo,.side-foot{display:none}main{padding:16px}}
+.card{background:var(--card);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.12);border-radius:22px;padding:20px;box-shadow:var(--sh);animation:rise .5s both;transition:transform .3s,box-shadow .3s;min-width:0}
+.card:hover{transform:translateY(-3px)}@keyframes rise{from{opacity:0;transform:translateY(12px)}}
+.card h3{font-size:15px;margin-bottom:14px;display:flex;align-items:center;gap:8px;justify-content:space-between}.card h3 span.t{display:flex;gap:8px;align-items:center}
+.kpi{display:flex;flex-direction:column;gap:3px}.kpi .i{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;margin-bottom:6px}
+.kpi b{font-size:29px}.kpi span{color:var(--mut);font-size:13px}.kpi .s{display:flex;justify-content:space-between;align-items:flex-end}
+.chips{display:flex;gap:6px}.chip{padding:5px 12px;border-radius:20px;background:var(--g1);font-size:12px;font-weight:600;cursor:pointer;border:none;color:var(--g5)}.chip.on{background:var(--g4);color:#fff}
+svg text{font-size:11px;fill:var(--mut)}
+.btn{border:none;border-radius:13px;padding:11px 16px;font-weight:700;cursor:pointer;font-size:14px;transition:.25s;color:#fff;background:linear-gradient(135deg,var(--g3),var(--g4));box-shadow:var(--sh);display:inline-flex;gap:8px;align-items:center;justify-content:center}
+.btn:hover{transform:translateY(-2px)}.btn.stop{background:linear-gradient(135deg,#ffb4a6,#ee6a52)}.btn.soft{background:var(--g1);color:var(--g5);box-shadow:none}.btn.sm{padding:6px 10px;font-size:12px;border-radius:10px}.btn.w{width:100%}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-bottom:1px dashed var(--g2);font-size:14px}.row:last-child{border:none}.row small{color:var(--mut)}.acts{display:flex;gap:6px}
+.seg{display:inline-flex;background:var(--g1);border-radius:13px;padding:4px}.seg button{border:none;background:none;padding:7px 14px;border-radius:10px;font-weight:700;cursor:pointer;color:var(--mut);font-size:13px}.seg button.on{background:var(--w);color:var(--g5);box-shadow:0 2px 8px rgba(0,0,0,.1)}
+.plots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.plot{border-radius:14px;padding:12px 4px;text-align:center;font-weight:700;cursor:pointer;transition:background .8s,transform .3s;font-size:14px}.plot small{display:block;font-weight:500;font-size:11px;opacity:.8}.plot:hover{transform:scale(1.06)}
+.toggle{width:54px;height:30px;border-radius:30px;background:#9db8a9;position:relative;cursor:pointer;transition:.3s;flex-shrink:0}.toggle:after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:.3s;box-shadow:0 2px 5px rgba(0,0,0,.2)}.toggle.on{background:var(--g4)}.toggle.on:after{inset-inline-start:27px}
+.spin{display:inline-block;animation:spin 1.2s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.tank{height:150px;width:90px;border-radius:18px;border:3px solid var(--g3);overflow:hidden;position:relative;background:var(--w);margin:auto}
+.tank div{position:absolute;bottom:0;width:200%;left:-50%;background:linear-gradient(#7cc8f0,#4fb0e6);transition:height 1.2s;border-radius:40%;animation:wave 4s linear infinite}@keyframes wave{50%{transform:translateX(12px)}}
+.bar{height:10px;background:var(--g1);border-radius:10px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--g3),var(--g4));border-radius:10px;transition:width 1s}
+.alert{display:flex;gap:12px;padding:12px;border-radius:14px;margin-bottom:8px;background:var(--w);font-size:14px;align-items:center}.alert time{margin-inline-start:auto;color:var(--mut);font-size:12px;white-space:nowrap}
+input[type=range]{width:100%;accent-color:var(--g4)}input[type=text],input[type=number],input[type=time],select{width:100%;padding:10px;border-radius:12px;border:2px solid var(--g2);font-size:14px;background:var(--w);color:var(--ink)}
+label{font-size:13px;font-weight:600;color:var(--mut);display:block;margin:12px 0 6px}
+.modal{position:fixed;inset:0;background:rgba(5,30,18,.45);display:grid;place-items:center;z-index:20;backdrop-filter:blur(4px)}.mbox{background:var(--bg);border-radius:22px;padding:24px;width:min(440px,92vw);max-height:90vh;overflow:auto;box-shadow:0 20px 60px rgba(0,0,0,.3);animation:rise .3s}.mbox h3{margin-bottom:6px;font-size:18px}.mact{display:flex;gap:10px;justify-content:flex-end;margin-top:20px}
+#toast{position:fixed;bottom:24px;inset-inline-end:24px;background:var(--g5);color:var(--bg);padding:13px 18px;border-radius:16px;transform:translateY(140px);transition:.4s;box-shadow:var(--sh);z-index:30;font-weight:600;max-width:80vw}#toast.show{transform:none}
+#tip{position:fixed;background:var(--g5);color:var(--bg);padding:4px 10px;border-radius:10px;font-size:12px;pointer-events:none;opacity:0;z-index:9}
+iframe{width:100%;height:320px;border:0;border-radius:16px;margin-top:12px}table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:8px;border-bottom:1px dashed var(--g2);text-align:start}th{color:var(--mut)}
+pre{background:var(--g1);padding:12px;border-radius:12px;font-size:12px;overflow:auto;direction:ltr;text-align:left}
+
+[lang=bn] body,[lang=bn] input,[lang=bn] select,[lang=bn] button{font-family:'Noto Sans Bengali','Segoe UI',sans-serif}
+select.lang{width:auto;padding:8px 14px;border-radius:30px;font-weight:600;box-shadow:var(--sh);border:none;cursor:pointer}
+.bar.ph{background:linear-gradient(90deg,#ee6a52,#ffc94d 30%,#1f9d5a 50%,#4fb0e6 75%,#8a72ea)}.bar.ph i{background:none;border-radius:0;border-inline-end:4px solid var(--ink)}
+.lnk{font-size:11px;font-weight:700;padding:2px 9px;border-radius:20px;background:var(--g1);color:var(--g5)}.lnk.lo{background:#e5dcff;color:#5b3fd0}
+.cam{background:#0b1510;border-radius:16px;overflow:hidden;aspect-ratio:16/9;display:grid;place-items:center;color:#8fb5a0;font-size:13px}.cam img,.cam iframe{width:100%;height:100%;object-fit:cover;margin:0;border-radius:0}
+.arch{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12px;font-weight:600;margin-bottom:10px}.arch .n{background:var(--g1);padding:7px 10px;border-radius:12px}.arch .a{color:var(--g4)}
+.pnl{background:var(--g1);border-radius:16px;padding:14px;min-width:0;overflow:auto}.pnl>b{display:block;margin-bottom:8px}input[type=date]{width:100%;padding:10px;border-radius:12px;border:2px solid var(--g2);font-size:14px;background:var(--w);color:var(--ink)}
+.neg{color:#e5604a!important}.pnl input[type=number]{padding:6px 8px;border-radius:9px}
+/* ---------- v5 UI ---------- */
+body{font-family:'Plus Jakarta Sans','Segoe UI',system-ui,sans-serif}
+#app>*{animation:rise .45s both}
+.kpi b span{font-size:inherit;color:inherit}.g6{grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}.kpi b{font-size:26px;white-space:nowrap}.kpi .s{gap:6px}.kpi .s>span{min-width:0;overflow:hidden}.kpi .s svg{max-width:100%}
+.ngl{font-size:10.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--mut);opacity:.75;padding:12px 14px 4px}
+.hero{background:linear-gradient(135deg,#1f9d5a,#0f6b3b 60%,#0b4f2d);color:#fff;border:none;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;width:260px;height:260px;border-radius:50%;background:rgba(255,255,255,.08);top:-90px;inset-inline-end:-70px}
+.hero .hrow{display:flex;gap:22px;align-items:center;flex-wrap:wrap;position:relative;z-index:1}
+.hero h2{font-size:20px;margin-bottom:4px}.hero p{opacity:.85;font-size:13px;line-height:1.6}
+.ring{width:118px;height:118px;flex-shrink:0}.ring text{fill:#fff!important}
+.hchips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.hchip{background:rgba(255,255,255,.16);border-radius:30px;padding:6px 12px;font-size:12px;font-weight:700;display:inline-flex;gap:6px;align-items:center}
+.ins{display:flex;gap:12px;align-items:flex-start;padding:10px 12px;border-radius:14px;background:var(--w);margin-bottom:8px;font-size:13.5px;line-height:1.55;border-inline-start:4px solid var(--g3)}
+.ins.warn{border-color:#ffc94d}.ins.bad{border-color:#ee6a52}.ins.info{border-color:#4fb0e6}.ins span:first-child{color:var(--g4);margin-top:1px}
+.kpi{position:relative;overflow:hidden}.kpi:before{content:"";position:absolute;inset-inline-start:0;top:0;bottom:0;width:4px;background:var(--ac,transparent)}
+.card:hover{box-shadow:0 16px 40px rgba(31,157,90,.18)}
+.src{font-size:11px;font-weight:800;padding:3px 9px;border-radius:20px;background:var(--g1);color:var(--g5);text-transform:uppercase;letter-spacing:.04em}
+.src.lora{background:#e5dcff;color:#5b3fd0}.src.demo{background:#fff1cc;color:#8a6200}.src.off{background:#ffe0da;color:#c0402a}
+#offl{display:none;position:fixed;top:0;inset-inline:0;z-index:40;background:#ee6a52;color:#fff;text-align:center;font-size:13px;font-weight:700;padding:6px}
+body.offline #offl{display:block}
+.q{font-size:11px;font-weight:800;padding:2px 8px;border-radius:20px}.q.g{background:#d6f5e2;color:#137a43}.q.f{background:#fff1cc;color:#8a6200}.q.w{background:#ffe0da;color:#c0402a}
+.camst{font-size:11px;font-weight:700;color:var(--mut)}
+@media(max-width:760px){aside{position:fixed;bottom:0;top:auto;inset-inline:0;height:auto;z-index:15;padding:6px;border:none;border-top:1px solid var(--g2);flex-direction:row}nav{gap:2px}nav a{flex-direction:column;gap:2px;padding:7px 9px;font-size:10px;white-space:nowrap}nav a:hover{transform:none}.ngl{display:none}main{padding:14px 14px 90px}.badge{position:absolute;margin:0;transform:translate(14px,-4px)}nav a{position:relative}h1{font-size:20px}}
+</style></head><body>
+<aside><div class="logo"><i id="lg"></i><span data-b="farm"></span></div><nav id="nav"></nav>
+<div class="side-foot"><span data-b="sidef"></span></div></aside>
+<main id="app"></main><div id="toast"></div><div id="tip"></div><div id="offl"></div>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const rnd=(a,b)=>a+Math.random()*(b-a),cl=(v,a,b)=>Math.max(a,Math.min(b,v));
+/* ---------- icons ---------- */
+const I={home:'M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10',drop:'M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z',chart:'M4 20V10M10 20V4M16 20v-7M22 20H2',bell:'M6 9a6 6 0 0 1 12 0c0 6 2 7 2 7H4s2-1 2-7M10 20a2 2 0 0 0 4 0',sliders:'M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0M14 4v4M8 10v4M16 16v4',thermo:'M14 14.8V5a2 2 0 0 0-4 0v9.8a4 4 0 1 0 4 0z',wind:'M3 8h11a3 3 0 1 0-3-3M3 12h15a3 3 0 1 1-3 3M3 16h7',sun:'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4',moon:'M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z',pin:'M12 22s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12zM12 12a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z',plus:'M12 5v14M5 12h14',trash:'M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3',edit:'M4 20h4L19 9l-4-4L4 16v4zM13 7l4 4',play:'M7 4l13 8-13 8z',stop:'M6 6h12v12H6z',sprout:'M12 21v-9M12 12c0-4 3-6 7-6 0 4-3 6-7 6zM12 14c0-3-2-5-6-5 0 3 2 5 6 5z',leaf:'M5 20C5 10 11 4 20 4c0 9-6 15-15 16zM5 20l8-8',tree:'M12 22v-6M12 16c-4 0-6-3-5-6-2-2-1-6 3-6 1-2 5-2 6 0 4 0 5 4 3 6 1 3-1 6-7 6z',flower:'M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM12 3a3 3 0 0 1 0 6M12 15a3 3 0 0 1 0 6M3 12a3 3 0 0 1 6 0M15 12a3 3 0 0 1 6 0',wifi:'M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M12 20h0',battery:'M3 8h15v8H3zM21 11v2',cloud:'M7 18a4 4 0 0 1 0-8 6 6 0 0 1 11 2 3 3 0 0 1-1 6z',download:'M12 3v12M7 10l5 5 5-5M4 20h16',upload:'M12 15V3M7 8l5-5 5 5M4 20h16',check:'M5 12l5 5 10-10',x:'M6 6l12 12M18 6L6 18',calendar:'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4',globe:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18',power:'M13 2L4 14h7l-1 8 9-12h-7z',list:'M8 6h13M8 12h13M8 18h13M3 6h0M3 12h0M3 18h0',cpu:'M7 7h10v10H7zM9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3',target:'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v3M12 19v3M2 12h3M19 12h3',alert:'M12 3l10 18H2zM12 10v5M12 18h0',shield:'M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z',refresh:'M21 12a9 9 0 1 1-3-6.7M21 3v6h-6',rain:'M7 15a4 4 0 0 1 0-8 6 6 0 0 1 11 2 3 3 0 0 1-1 6M8 19l1-2M12 19l1-2M16 19l1-2',camera:'M3 8h4l2-3h6l2 3h4v11H3zM12 11a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7z',radio:'M12 12h0M8.5 8.5a5 5 0 0 0 0 7M15.5 8.5a5 5 0 0 1 0 7M5.6 5.6a9 9 0 0 0 0 12.8M18.4 5.6a9 9 0 0 1 0 12.8',layers:'M12 3l9 5-9 5-9-5zM3 13l9 5 9-5',code:'M8 8l-5 4 5 4M16 8l5 4-5 4M14 5l-4 14'};
+const ic=(n,s=20)=>`<svg class="ic" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${I[n]}"/></svg>`;
+/* ---------- Urdu ---------- */
+const UR={'Dashboard':'ڈیش بورڈ','Irrigation':'آبپاشی','Fields & Sensors':'کھیت اور سینسرز','Analytics':'تجزیات','Data Log':'ڈیٹا لاگ','Alerts':'الرٹس','Settings':'ترتیبات','Good day,':'خوش آمدید،','Here is what is happening on your land right now':'آپ کی زمین پر اس وقت کیا ہو رہا ہے','Avg Temperature':'درجہ حرارت','Soil Moisture':'زمین کی نمی','Humidity':'ہوا میں نمی','Light':'روشنی','Live Sensor Trends':'سینسر کا براہِ راست رجحان','Moisture':'نمی','Temp':'درجہ حرارت','optimal zone':'بہترین حد','Pump ON below':'پمپ آن ہو جب نمی کم ہو','Pump OFF above':'پمپ بند ہو جب نمی زیادہ ہو','Pump running':'پمپ چل رہا ہے','Pump idle':'پمپ بند ہے','Mode':'موڈ','Automatic':'خودکار','Manual':'دستی','Field Map':'کھیت کا نقشہ','Active Sensors':'فعال سینسرز','Weather & Location':'موسم اور مقام','Rain chance':'بارش کا امکان','Wind':'ہوا کی رفتار','Water saved':'بچایا گیا پانی','Log reading':'ریڈنگ درج کریں','Add field':'کھیت شامل کریں','Dry':'خشک','Wet':'گیلا','Optimal':'بہترین','Demo mode':'ڈیمو موڈ','Live feed':'براہِ راست فیڈ','Feed error':'فیڈ میں خرابی','Auto':'خودکار','Start Now':'ابھی شروع کریں','Stop Irrigation':'آبپاشی روکیں','Run time':'چلنے کا وقت','Water used':'استعمال شدہ پانی','Smart Schedule':'اسمارٹ شیڈول','Add schedule':'شیڈول شامل کریں','Water Tank':'پانی کی ٹنکی','Refill':'ٹنکی بھریں','full':'بھرا ہوا','Weekly Water Usage vs Saved (L)':'ہفتہ وار پانی کا استعمال اور بچت (لیٹر)','Soil Moisture – 24h':'زمین کی نمی – 24 گھنٹے','Break-even Calculator':'بریک ایون کیلکولیٹر','Selling price':'فروخت کی قیمت','Variable cost':'متغیر لاگت','Fixed costs':'مقررہ اخراجات','Contribution/unit':'فی یونٹ منافع','Break-even units':'بریک ایون یونٹس','Margin':'مارجن','Break-even revenue':'بریک ایون آمدنی','Field Details':'کھیت کی تفصیل','Sensors':'سینسرز','Add sensor':'سینسر شامل کریں','Edit':'ترمیم','Delete':'حذف','Location':'مقام','Apply':'لاگو کریں','Map':'نقشہ','Satellite':'سیٹلائٹ','Open in Google Maps':'گوگل میپس میں کھولیں','Search place, paste Google Maps link, or lat,lng':'جگہ تلاش کریں، گوگل میپس لنک یا lat,lng لکھیں','Name':'نام','Icon':'آئیکن','Area (ha)':'رقبہ (ہیکٹر)','Zones':'حصے','Feed ID':'فیڈ آئی ڈی','Type':'قسم','Soil':'مٹی','Weather':'موسم','Nutrient':'غذائی اجزاء','Zone':'حصہ','Save':'محفوظ کریں','Cancel':'منسوخ','Time':'وقت','Duration (min)':'دورانیہ (منٹ)','Field':'کھیت','Note':'نوٹ','Temperature':'درجہ حرارت','Tasks':'کام','Add task':'کام شامل کریں','Task':'کام','Manual Readings':'دستی ریڈنگز','Export CSV':'CSV ایکسپورٹ','Clear':'صاف کریں','Language':'زبان','Dark mode':'ڈارک موڈ','Farmer name':'کسان کا نام','Farm name':'فارم کا نام','Temperature unit':'درجہ حرارت کی اکائی','Notifications':'اطلاعات','Alert thresholds':'الرٹ کی حدیں','Dry alert level (%)':'خشکی الرٹ (%)','High temperature (°C)':'زیادہ درجہ حرارت (°C)','Low battery (%)':'کم بیٹری (%)','Max pump run (s)':'پمپ کا زیادہ سے زیادہ وقت (سیکنڈ)','Tank capacity (L)':'ٹنکی کی گنجائش (لیٹر)','Real Data Feed':'اصل ڈیٹا فیڈ','Data URL (JSON)':'ڈیٹا URL (JSON)','Command URL (optional)':'کمانڈ URL (اختیاری)','Backup':'بیک اپ','Export backup':'بیک اپ ایکسپورٹ','Import backup':'بیک اپ امپورٹ','Reset all':'سب ری سیٹ کریں','Profile & Display':'پروفائل اور ڈسپلے','Safety & Tank':'حفاظت اور ٹنکی','Sensor offline':'سینسر آف لائن','Water saved total':'کل بچایا گیا پانی','Pump run total':'پمپ کا کل وقت','Estimated cost saved':'متوقع بچت','Active alerts':'فعال الرٹس','Details':'تفصیلات','Pump':'پمپ','pump started':'پمپ شروع ہوا','pump stopped':'پمپ بند ہوا','Today':'آج','Used':'استعمال','Saved':'بچت','No entries yet':'ابھی کوئی اندراج نہیں','Sensor Network':'سینسر نیٹ ورک','Currently':'اس وقت','Max':'زیادہ سے زیادہ','Zone map':'حصوں کا نقشہ','Set location':'مقام مقرر کریں','Use GPS':'جی پی ایس','Updating weather from this location':'اس مقام سے موسم لیا جا رہا ہے','Feed':'فیڈ','Sample payload':'نمونہ ڈیٹا','Dry field':'خشک کھیت','Sensors online':'آن لائن سینسرز','Cost per 1000 L (PKR)':'فی 1000 لیٹر لاگت (PKR)'};
+const t=s=>{const l=S.set.lang;return l=='en'?s:l=='ur'?UR[s]||s:TR[l][s]||(l=='bn'?s:UR[s]||s)};
+/* ---------- state ---------- */
+let UID=0;const uid=()=>'f'+(++UID)+Date.now().toString(36);
+const hist=(v,a,n=40)=>Array.from({length:n},(_,i)=>v+Math.sin(i/(a+3))*a+rnd(-.5,.5));
+const mkF=c=>{const f=Object.assign({id:uid(),key:'A',name:'New Field',icon:'sprout',ha:1,zones:6,low:35,high:45,mode:'auto',loc:{n:'Islamabad, Pakistan',lat:33.6844,lng:73.0479},sensors:[{id:1,n:'Soil Sensor #1',ty:'soil',z:1,bat:92},{id:2,n:'Weather Station',ty:'weather',z:1,bat:88}],m:50,t:24,h:65,ph:6.8,n:'High',light:700,pump:false,run:0,water:0,saved:0,left:0,live:0,lastDry:0,lastHot:0,wd:90,pipe:{len:200,gap:20,off:15},cal:{m:-5.556,c:20.89},mcal:{dry:3200,wet:1300},crop:'',src:'demo',off:Array.from({length:12},()=>rnd(-7,7))},c);f.hm=hist(f.m,6);f.hl=hist(f.light,60);f.ht=hist(f.t,1.5);f.hh=hist(f.h,4);f.hw=hist(f.pipe.len-f.wd,6);f.hp=hist(+f.ph,.15);return f};
+const defaults=()=>[mkF({key:'A',name:'Tomatoes',crop:'tomato',low:40,high:55,wd:78,icon:'sprout',ha:2.5,m:52,t:24,h:68,sensors:[{id:1,n:'Soil Sensor #1',ty:'soil',z:1,bat:85},{id:2,n:'Weather Station',ty:'weather',z:1,bat:92},{id:3,n:'Nutrient Probe',ty:'nutrient',z:2,bat:45},{id:4,n:'Light Sensor',ty:'light',z:3,bat:78},{id:5,n:'Ultrasonic Well Sensor',ty:'water',z:1,bat:81},{id:6,n:'pH Probe',ty:'ph',z:2,bat:70}]}),mkF({key:'B',name:'Wheat',crop:'wheat',low:30,high:45,wd:112,icon:'leaf',ha:5,m:41,t:22,h:60,loc:{n:'Rawalpindi, Pakistan',lat:33.5651,lng:73.0169}}),mkF({key:'C',name:'Corn',crop:'maize',low:35,high:50,wd:64,icon:'tree',ha:3.2,m:58,t:26,h:74,loc:{n:'Islamabad G-13',lat:33.6501,lng:72.9697}})];
+function seedDev(){const b={sens:'moisture,ph,ultrasonic_cm',bat:90,rssi:-70,snr:8,seen:Date.now(),demo:1},k=o=>Object.assign({},b,o);return[k({id:1,n:'Gateway GW-01',hw:'LoRa Gateway',link:'lora',addr:'',f:'',sens:'',panel:20,wh:40,ma:160}),k({id:2,n:'Node N1',hw:'ESP32',link:'lora',addr:'Node 0x01',f:'A',panel:5,wh:7.4,ma:35,rssi:-92,snr:5}),k({id:3,n:'Node N2',hw:'ESP32',link:'lora',addr:'Node 0x02',f:'B',panel:3,wh:5,ma:35,rssi:-104,snr:2}),k({id:4,n:'Pump Controller',hw:'ESP8266',link:'wifi',addr:'',f:'C',panel:0,wh:0,ma:80,rssi:-61})]}
+const S={view:'dash',f:0,metric:'m',mt:'m',feed:'Demo mode',fields:defaults(),alerts:[],sched:[{id:1,f:'A',time:'06:00',dur:30,on:true},{id:2,f:'B',time:'06:45',dur:45,on:true}],log:[],tasks:[{id:1,x:'Check pump filter',d:false}],used:0,be:{p:13500,v:9500,f:80000},dev:seedDev(),cam:[],sc:{v:3.7,ma:45,sun:5,days:3},fin:finDef(),
+ set:{lang:'en',theme:'light',unit:'C',notif:true,farmer:'Farmer',farm:'AgroSmart',dry:20,hot:38,bat:30,maxrun:300,cap:5000,cost:0,ep:'',cmd:'',phlo:6,phhi:7.5,wdeep:120,freq:'433',sf:9,fo:true}};
+S.daily={};S.lb={txp:14,gt:2,gr:3,n:3,pl:16,fm:10};Object.assign(S.set,{rainSkip:60});
+const SK='agrosmart5';
+try{const j=JSON.parse(localStorage.getItem(SK)||localStorage.getItem('agrosmart4')||'null');if(j){S.fields=j.fields.map(mkF);Object.assign(S.set,j.set);['sched','log','tasks','used','be','dev','cam','sc','fin','daily','lb'].forEach(k=>j[k]!=null&&(S[k]=j[k]))}}catch(e){}
+const save=()=>{try{localStorage.setItem(SK,JSON.stringify({fields:S.fields.map(({hm,ht,hh,hw,hp,hl,_q,...c})=>c),sched:S.sched,log:S.log,tasks:S.tasks,used:S.used,be:S.be,dev:S.dev,cam:S.cam,sc:S.sc,fin:S.fin,daily:S.daily,lb:S.lb,set:S.set}))}catch(e){}};
+const cur=()=>S.fields[S.f]||S.fields[0],W={};
+const T=v=>S.set.unit=='C'?v.toFixed(1)+'°C':(v*9/5+32).toFixed(1)+'°F';
+const status=f=>f.m<f.low?['Dry','#ee6a52']:f.m>f.high+15?['Wet','#4fb0e6']:['Optimal','#1f9d5a'];
+const fOf=e=>e.dataset.f!=null?S.fields[+e.dataset.f]:cur();
+function toast(m){const e=$('#toast');e.textContent=m;e.classList.add('show');clearTimeout(e.h);e.h=setTimeout(()=>e.classList.remove('show'),2800)}
+function alertAdd(i,x,s){S.alerts.unshift({i,x,s,ts:Date.now()});S.alerts=S.alerts.slice(0,50);if(S.set.notif&&s!='ok'&&s!='info')toast(x);if(S.view=='al')render()}
+function pump(f,on,why){if(f.pump==on)return;f.pump=on;f.run=0;mqPub(f);alertAdd(on?'drop':'stop',`${f.name}: ${t(on?'pump started':'pump stopped')}${why?' — '+why:''}`,on?'ok':'info');if(S.set.cmd)fetch(S.set.cmd,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({field:f.key,pump:on})}).catch(()=>{})}
+function manual(i){const f=S.fields[i];f.mode='manual';pump(f,!f.pump,t('Manual'));upd();save()}
+function setMode(i,m){S.fields[i].mode=m;upd();save()}
+/* ---------- weather / location ---------- */
+async function fetchW(f){try{const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${f.loc.lat}&longitude=${f.loc.lng}&current=temperature_2m,relative_humidity_2m,wind_speed_10m&daily=precipitation_probability_max,precipitation_sum,et0_fao_evapotranspiration,shortwave_radiation_sum&forecast_days=2&timezone=auto`),j=await r.json(),D=j.daily,g=(k,i=0)=>(D[k]&&D[k][i])||0;W[f.id]={t:j.current.temperature_2m,h:j.current.relative_humidity_2m,wind:j.current.wind_speed_10m,rain:g('precipitation_probability_max'),rain1:g('precipitation_probability_max',1),mm:g('precipitation_sum'),et0:g('et0_fao_evapotranspiration'),sun:g('shortwave_radiation_sum')/3.6,ts:Date.now()}}catch(e){}}
+const fetchAll=()=>S.fields.forEach(fetchW);
+function applyLoc(lat,lng,n){const f=cur();f.loc={n,lat:+lat,lng:+lng};delete W[f.id];fetchW(f);save();render();toast(ic('pin',1)&&n)}
+async function setLoc(){const q=$('#lq').value.trim();if(!q)return;const m=q.match(/@(-?\d+\.?\d*),(-?\d+\.?\d*)/)||q.match(/!3d(-?\d+\.?\d*)!4d(-?\d+\.?\d*)/)||q.match(/[?&](?:q|ll)=(-?\d+\.?\d*),(-?\d+\.?\d*)/)||q.match(/^\s*(-?\d+\.?\d*)\s*[, ]\s*(-?\d+\.?\d*)\s*$/);
+ if(m)return applyLoc(m[1],m[2],'Pinned '+(+m[1]).toFixed(4)+', '+(+m[2]).toFixed(4));
+ try{const r=await(await fetch('https://geocoding-api.open-meteo.com/v1/search?count=1&name='+encodeURIComponent(q))).json(),p=r.results[0];applyLoc(p.latitude,p.longitude,p.name+', '+(p.country||''))}catch(e){toast('Location not found — paste coordinates (lat,lng) or a full Google Maps link')}}
+const gps=()=>navigator.geolocation?navigator.geolocation.getCurrentPosition(p=>applyLoc(p.coords.latitude,p.coords.longitude,'My location'),()=>toast('GPS permission denied')):toast('GPS not supported');
+/* ---------- simulation + live feed ---------- */
+function tick(){const now=Date.now(),d=new Date(),hm=d.toTimeString().slice(0,5),day=d.toDateString(),maxT=Math.ceil(S.set.maxrun/2.5);
+ S.fields.forEach(f=>{const w=W[f.id],amb=w?w.t:26,ev=w?.3+Math.max(0,amb)/75+w.wind/120-w.rain/400:.55,live=now-f.live<12000;
+  if(!live){f.m=cl(f.m+(f.pump?1.7:-ev)+rnd(-.3,.3),8,92);f.t=cl(f.t+(amb-f.t)*.05+rnd(-.2,.2)-(f.pump?.05:0),-5,50);f.h=cl(f.h+((w?w.h:65)-f.h)*.05+(f.pump?.4:0)+rnd(-.5,.5),20,98);f.light=cl(f.light+(Math.max(0,950*Math.sin(Math.PI*(d.getHours()+d.getMinutes()/60-6)/12))-f.light)*.1+rnd(-15,15),0,1200);f.wd=cl(f.wd+(f.pump?-.6:.12)+rnd(-.15,.15),8,f.pipe.len);f.ph=cl(+f.ph+rnd(-.015,.015),4,9)}
+  S.sched.forEach(s=>{if(s.on&&s.f==f.key&&s.time==hm&&s.last!=day){s.last=day;if(rainHold(f)){alertAdd('rain',`${f.name}: ${t('Smart Schedule')} ${s.time} — ${t('Rain expected — irrigation paused')}`,'info');return}f.left=Math.round(s.dur*60/2.5);alertAdd('calendar',`${f.name}: ${t('Smart Schedule')} ${s.time}`,'ok')}});
+  f.hl.push(f.light);f.hl.shift();
+  if(f.pump&&f.run>=0)f.run++;
+  const fault=liveSrc(f)&&now-f.live>300000||f.badRead>=3;if(fault&&!f.fault)alertAdd('alert',`${f.name}: ${t('Sensor fault')}`,'bad');f.fault=fault;
+  if(f.left>0){if(f.m>=f.high+10&&f.run>4){f.left=0;pump(f,false,t('Target moisture reached'))}else{pump(f,true);f.left--;if(!f.left)pump(f,false)}}
+  else if(f.mode=='auto'){if(f.fault){if(f.pump)pump(f,false,t('Sensor fault'))}
+   else if(f.m<f.low&&!f.pump){if(rainHold(f)&&f.m>=S.set.dry){if(!f.rh){f.rh=1;alertAdd('rain',`${f.name}: ${t('Rain expected — irrigation paused')} (${wx(f).rain}%)`,'info')}}else{f.rh=0;pump(f,true,`${f.m.toFixed(0)}% < ${f.low}%`)}}
+   else if(f.pump&&f.m>=f.high)pump(f,false,`${f.high}%`)}
+  if(f.pump){const sv=1.2*svR();f.water+=1.2;f.saved+=sv;S.used+=1.2;const dd=S.daily[dkey()]=S.daily[dkey()]||{u:0,s:0};dd.u+=1.2;dd.s+=sv;if(!f.left&&f.run>maxT){pump(f,false,'max run');alertAdd('shield',`${f.name}: safety timeout`,'warn')}}
+  if(f.m<S.set.dry&&!f.pump&&now-f.lastDry>60000){f.lastDry=now;alertAdd('alert',`${f.name}: ${t('Dry field')} (${f.m.toFixed(0)}%)`,'bad')}
+  if(f.t>S.set.hot&&now-f.lastHot>120000){f.lastHot=now;alertAdd('thermo',`${f.name}: ${T(f.t)}`,'warn')}
+  if(f.wd>S.set.wdeep&&now-(f.lastWd||0)>120000){f.lastWd=now;alertAdd('layers',`${f.name}: ${t('Water table too deep')} (${f.wd.toFixed(0)} cm)`,'warn')}
+  if((f.ph<phR(f)[0]||f.ph>phR(f)[1])&&now-(f.lastPh||0)>180000){f.lastPh=now;alertAdd('alert',`${f.name}: ${t('pH out of range')} (${(+f.ph).toFixed(1)})`,'warn')}
+  f.sensors.forEach(s=>{s.bat=Math.max(0,s.bat-.004);if(s.bat<S.set.bat&&!s.w){s.w=1;alertAdd('battery',`${s.n}: ${s.bat.toFixed(0)}%`,'warn')}});
+  f.hm.push(f.m);f.ht.push(f.t);f.hh.push(f.h);f.hw.push(f.pipe.len-f.wd);f.hp.push(+f.ph);['hm','ht','hh','hw','hp'].forEach(k=>f[k].shift())});S.dev.forEach(devSim);
+ upd()}
+/* poll() is defined in the v3 block below */
+/* ---------- charts ---------- */
+function line(d,c,o={}){const W_=640,H=o.h||240,P=34,mn=o.min??Math.min(...d)-2,mx=o.max??Math.max(...d)+2,X=i=>P+i*(W_-P-10)/(d.length-1),Y=v=>H-24-(v-mn)/(mx-mn)*(H-40);let g='';for(let i=0;i<=4;i++){const v=mn+(mx-mn)*i/4,y=Y(v);g+=`<line x1="${P}" x2="${W_-10}" y1="${y}" y2="${y}" stroke="var(--g2)"/><text x="2" y="${y+4}">${v.toFixed(0)}</text>`}
+ const p=d.map((v,i)=>`${X(i).toFixed(1)},${Y(v).toFixed(1)}`),b=o.band?`<rect x="${P}" width="${W_-P-10}" y="${Y(o.band[1])}" height="${Math.max(0,Y(o.band[0])-Y(o.band[1]))}" fill="#6fd09a" opacity=".2"/><text x="${P+6}" y="${Y(o.band[1])+12}" style="fill:#1f9d5a">${t('optimal zone')}</text>`:'';
+ return `<svg viewBox="0 0 ${W_} ${H}" style="width:100%" class="ch" data-d="${d.map(v=>v.toFixed(1))}" data-u="${o.u||''}"><defs><linearGradient id="${o.id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c}" stop-opacity=".4"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></linearGradient></defs>${g}${b}<polygon points="${P},${H-24} ${p.join(' ')} ${W_-10},${H-24}" fill="url(#${o.id})"/><polyline points="${p.join(' ')}" fill="none" stroke="${c}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${X(d.length-1)}" cy="${Y(d[d.length-1])}" r="6" fill="var(--w)" stroke="${c}" stroke-width="3"/></svg>`}
+const spark=(d,c)=>{const mn=Math.min(...d),mx=Math.max(...d);return `<svg width="100" height="30"><polyline points="${d.map((v,i)=>`${i*100/(d.length-1)},${28-(v-mn)/(mx-mn||1)*24}`).join(' ')}" fill="none" stroke="${c}" stroke-width="2.5" stroke-linecap="round"/></svg>`};
+const arcs=f=>{const r=80,P=(v,a)=>[100+r*Math.cos(Math.PI*(1-v/100)),100-r*Math.sin(Math.PI*(1-v/100))],A=(p,q,c)=>{const a=P(p),b=P(q);return `<path d="M${a} A${r} ${r} 0 0 1 ${b}" stroke="${c}" stroke-width="16" fill="none" stroke-linecap="round"/>`};return A(0,f.low,'#ffb4a6')+A(f.low,f.high,'#6fd09a')+A(f.high,100,'#7cc8f0')};
+const bars=()=>{const D=[...Array(7)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()-6+i);const k=dkey(d),r=S.daily[k]||{u:0,s:0};return{k,l:i==6?t('Today'):d.toLocaleDateString([],{weekday:'short'}),u:r.u,s:r.s,dm:r.demo}}),mx=Math.max(10,...D.map(x=>Math.max(x.u,x.s)))*1.15;
+ return `<svg viewBox="0 0 640 230" style="width:100%">${D.map((x,i)=>{const X=40+i*85,h1=x.u/mx*180,h2=x.s/mx*180,o=x.dm?'.4':'1';return `<rect x="${X}" y="${202-h1}" width="26" height="${h1}" rx="8" fill="#7cc8f0" opacity="${o}"><title>${x.k} · ${t('Used')} ${x.u.toFixed(0)} L</title></rect><rect x="${X+30}" y="${202-h2}" width="26" height="${h2}" rx="8" fill="#6fd09a" opacity="${o}"><title>${x.k} · ${t('Saved')} ${x.s.toFixed(0)} L</title></rect><text x="${X+8}" y="222">${x.l}</text>`}).join('')}</svg>`};
+/* ---------- bindings (only these change every tick) ---------- */
+const sv=(f,s)=>({soil:()=>cl(f.m+f.off[(s.z-1)%12],0,100).toFixed(0)+'% '+t('Moisture'),weather:()=>T(f.t)+' · '+f.h.toFixed(0)+'%',nutrient:()=>'pH '+(+f.ph).toFixed(1)+' · N '+f.n,light:()=>f.light.toFixed(0)+' lx',water:()=>f.wd.toFixed(0)+' cm',ph:()=>'pH '+(+f.ph).toFixed(2)})[s.ty]();
+const TYL={soil:'Soil',weather:'Weather',nutrient:'Nutrient',light:'Light',water:'Water level',ph:'pH'};const sic={soil:'drop',weather:'thermo',nutrient:'leaf',light:'sun',water:'layers',ph:'leaf'};
+const tankP=()=>cl(100-S.used/S.set.cap*100,0,100);
+const wx=f=>W[f.id];
+/* v5 helpers */
+const CROPS={tomato:['Tomato',40,55,5.8,7,1.15],wheat:['Wheat',30,45,6,7.5,1.15],rice:['Rice',70,90,5.5,7,1.2],cotton:['Cotton',30,45,5.8,8,1.15],sugarcane:['Sugarcane',40,60,6,7.5,1.25],maize:['Maize',35,50,5.8,7,1.2],potato:['Potato',45,60,5,6.5,1.15],veg:['Vegetables',40,55,6,7,1.05]};
+const phR=f=>CROPS[f.crop]?[CROPS[f.crop][3],CROPS[f.crop][4]]:[S.set.phlo,S.set.phhi];
+const liveSrc=f=>!!S.set.ep||(S.set.mqOn&&MQ.keys.has(f.key))||S.dev.some(d=>isHttp(d.addr)&&(d.f==f.key||d.hw=='LoRa Gateway'));
+const rainHold=f=>{const w=wx(f);return !!w&&S.set.rainSkip>0&&w.rain>=S.set.rainSkip};
+const svR=()=>{const p=cl(S.fin.farm.wsave,0,90);return p/(100-p)};
+const dkey=(d=new Date())=>new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+const etc=f=>{const w=wx(f);if(!w)return null;const kc=CROPS[f.crop]?CROPS[f.crop][5]:1;return Math.max(0,w.et0*kc-w.mm*.8)};
+const ago=ts=>{if(!ts)return '—';const s=(Date.now()-ts)/1000|0;return s<60?s+'s':s<3600?(s/60|0)+'m':(s/3600|0)+'h'};
+const B={m:f=>f.m.toFixed(0),t:f=>T(f.t),h:f=>f.h.toFixed(0),light:f=>f.light.toFixed(0),ph:f=>(+f.ph).toFixed(1),low:f=>f.low,high:f=>f.high,mode:f=>t(f.mode=='auto'?'Automatic':'Manual'),run:f=>(f.run*2.5|0)+'s / '+S.set.maxrun+'s',water:f=>f.water.toFixed(0)+' L',saved:()=>S.fields.reduce((a,f)=>a+f.saved,0).toFixed(0)+' L',tank:()=>tankP().toFixed(0)+'% '+t('full'),
+ clock:()=>new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}),feed:()=>t(S.feed),badge:()=>S.alerts.filter(a=>a.s=='warn'||a.s=='bad').length||'',farm:()=>S.set.farm,sidef:()=>`${S.fields.length} ${t('Field')} · ${S.fields.reduce((a,f)=>a+f.sensors.length,0)} ${t('Sensors')}`,
+ wloc:f=>f.loc.n,wt:f=>wx(f)?T(wx(f).t):'—',wr:f=>wx(f)?wx(f).rain+'%':'—',ww:f=>wx(f)?wx(f).wind+' km/h':'—',wh:f=>wx(f)?wx(f).h+'%':'—',coords:f=>f.loc.lat.toFixed(4)+', '+f.loc.lng.toFixed(4),
+ cost:()=>'PKR '+(S.fields.reduce((a,f)=>a+f.saved,0)/1000*S.set.cost).toFixed(0),runtot:()=>(S.fields.reduce((a,f)=>a+f.water,0)/1.2*2.5/60).toFixed(1)+' min'};
+const H={sp_m:f=>spark(f.hm,'#4fb0e6'),sp_t:f=>spark(f.ht,'#ff8f7a'),sp_h:f=>spark(f.hh,'#9b86ef'),sp_l:f=>spark(f.hl,'#f0b429'),
+ trend:f=>{const m=S.metric,u=S.set.unit=='F'&&m=='t';return m=='m'?line(f.hm,'#1f9d5a',{id:'g1',band:[f.low,f.high],u:'%',min:0,max:100}):m=='t'?line(f.ht.map(v=>u?v*9/5+32:v),'#ff8f7a',{id:'g2',u:u?'°F':'°C'}):line(f.hh,'#7cc8f0',{id:'g3',u:'%'})},
+ arcs,status:f=>{const[n,c]=status(f);return `<span style="color:${c};font-weight:700">● ${t(n)}</span>`},
+ pstate:f=>f.pump?`<span class="spin">${ic('refresh',18)}</span> ${t('Pump running')}`:`${ic('power',18)} ${t('Pump idle')}`,
+ pbtn:f=>`<button class="btn w ${f.pump?'stop':''}" onclick="manual(${S.fields.indexOf(f)})">${ic(f.pump?'stop':'play',16)} ${t(f.pump?'Stop Irrigation':'Start Now')}</button>`,
+ zones:f=>Array.from({length:f.zones},(_,i)=>{const v=cl(f.m+f.off[i%12],5,95),c=v<f.low?'rgba(255,143,122,.4)':v>f.high+15?'rgba(124,200,240,.45)':'rgba(111,208,154,.45)';return `<div class="plot" style="background:${c}" onclick="toast('${t('Zone')} ${i+1}: ${v.toFixed(0)}%')">Z${i+1}<small>${v.toFixed(0)}%</small></div>`}).join(''),
+ sens:f=>f.sensors.map(s=>`<div class="row"><span style="display:flex;gap:10px;align-items:center"><span style="color:var(--g4)">${ic(sic[s.ty],20)}</span><span><b>${s.n}</b><br><small>${t('Zone')} ${s.z} · ${sv(f,s)}</small></span></span><small>${ic('battery',16)} ${s.bat|0}%</small></div>`).join(''),
+ wicon:f=>wx(f)&&wx(f).rain>50?ic('rain',44):ic('sun',44),bars,
+ day:f=>line(f.hm.map((v,i)=>v+Math.sin(i)*1.5),'#1f9d5a',{id:'g4',h:200,band:[f.low,f.high],u:'%'})};
+const Wd={m:f=>f.m,tank:tankP},R={needle:f=>f.m/100*180-90},ON={pump:f=>f.pump,auto:f=>f.mode=='auto',manual:f=>f.mode!='auto'};
+function upd(){$$('[data-b]').forEach(e=>{const v=''+B[e.dataset.b](fOf(e));if(e._b!==v){e._b=v;e.textContent=v}});$$('[data-h]').forEach(e=>{const v=H[e.dataset.h](fOf(e));if(e._h!==v){e._h=v;e.innerHTML=v}});
+ $$('[data-w]').forEach(e=>e.style.width=Wd[e.dataset.w](fOf(e))+'%');$$('[data-g]').forEach(e=>e.style.height=Wd[e.dataset.g](fOf(e))+'%');$$('[data-r]').forEach(e=>e.style.transform=`rotate(${R[e.dataset.r](fOf(e))}deg)`);$$('[data-on]').forEach(e=>e.classList.toggle('on',!!ON[e.dataset.on](fOf(e))))}
+/* ---------- v5: farm health + insights ---------- */
+function health(f){const[lo,hi]=phR(f),p=+f.ph;let sc=0;
+ sc+=f.m>=f.low&&f.m<=f.high+15?40:Math.max(0,40-Math.min(Math.abs(f.m-f.low),Math.abs(f.m-f.high-15))*3);
+ sc+=p>=lo&&p<=hi?20:Math.max(0,20-Math.min(Math.abs(p-lo),Math.abs(p-hi))*20);
+ const bat=f.sensors.length?Math.min(...f.sensors.map(s=>s.bat)):100;sc+=bat>=S.set.bat?15:bat/S.set.bat*15;
+ sc+=f.fault?0:15;sc+=f.t<=S.set.hot?10:Math.max(0,10-(f.t-S.set.hot)*2);return Math.round(cl(sc,0,100))}
+function insights(f){const o=[],w=wx(f),[lo,hi]=phR(f),p=+f.ph,need=etc(f);
+ if(f.fault)o.push(['bad','alert',t('Sensor fault')+': '+t('no valid data for 5 min — auto-irrigation is stopped for safety. Check power, wiring and the link.')]);
+ if(f.m<f.low)o.push([rainHold(f)?'info':'bad','drop',rainHold(f)?`${t('Rain expected — irrigation paused')} (${w.rain}%). ${t('Pump will still start if moisture falls below')} ${S.set.dry}%.`:`${t('Soil is below the ON threshold')} (${f.m.toFixed(0)}% < ${f.low}%). ${f.mode=='auto'?t('Auto mode will irrigate.'):t('Manual mode: start the pump.')}`]);
+ else if(f.m>f.high+15)o.push(['info','drop',t('Soil is very wet — check drainage and skip irrigation.')]);
+ if(need!=null)o.push(['ok','sun',`${t('Crop water need today')}: ${need.toFixed(1)} mm ≈ ${(need*f.ha*10).toFixed(0)} m³ ${t('for')} ${f.ha} ha (ET₀ ${w.et0.toFixed(1)} mm × Kc ${CROPS[f.crop]?CROPS[f.crop][5]:1}).`]);
+ if(w&&w.rain1>=60)o.push(['info','rain',`${t('Rain tomorrow')}: ${w.rain1}% — ${t('consider a lighter irrigation today.')}`]);
+ if(p<lo)o.push(['warn','leaf',`pH ${p.toFixed(1)} ${t('is acidic for this crop. Confirm with a lab soil test before applying agricultural lime.')}`]);
+ else if(p>hi)o.push(['warn','leaf',`pH ${p.toFixed(1)} ${t('is alkaline. Confirm with a lab soil test; gypsum and organic matter are common remedies.')}`]);
+ if(f.wd>S.set.wdeep)o.push(['warn','layers',`${t('Water table too deep')} (${f.wd.toFixed(0)} cm).`]);
+ const lb=f.sensors.filter(s=>s.bat<S.set.bat);if(lb.length)o.push(['warn','battery',`${t('Low battery')}: ${lb.map(s=>s.n).join(', ')}`]);
+ const ld=S.dev.filter(d=>d.panel&&d.bat<S.set.bat);if(ld.length)o.push(['warn','sun',`${t('Solar battery low')}: ${ld.map(d=>d.n).join(', ')}`]);
+ if(o.length<2&&!f.fault&&f.m>=f.low)o.push(['ok','check',t('All good — no action needed')]);return o.slice(0,5)}
+Object.assign(H,{ring:f=>{const v=health(f),c=v>=75?'#b8f0cb':v>=50?'#ffc94d':'#ffb4a6',C=2*Math.PI*48;return `<svg class="ring" viewBox="0 0 118 118"><circle cx="59" cy="59" r="48" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="11"/><circle cx="59" cy="59" r="48" fill="none" stroke="${c}" stroke-width="11" stroke-linecap="round" stroke-dasharray="${C*v/100} ${C}" transform="rotate(-90 59 59)" style="transition:stroke-dasharray 1s"/><text x="59" y="64" text-anchor="middle" style="font-size:28px;font-weight:800">${v}</text><text x="59" y="82" text-anchor="middle" style="font-size:10px;opacity:.8">/ 100</text></svg>`},
+ hchips:f=>{const w=wx(f);return [[f.src=='lora'?'radio':f.src=='demo'?'cpu':'wifi',`${t('Data source')}: ${t(SRC[f.src]||'Demo mode')}`],['refresh',`${t('Last update')}: ${f.live?ago(f.live):t('Demo mode')}`],['drop',f.pump?t('Pump running'):t('Pump idle')],[w&&w.rain>50?'rain':'sun',w?`${T(w.t)} · ${w.rain}%`:'—']].map(([i,x])=>`<span class="hchip">${ic(i,14)} ${x}</span>`).join('')},
+ insights:f=>insights(f).map(([l,i,x])=>`<div class="ins ${l}"><span>${ic(i,18)}</span><span>${x}</span></div>`).join('')});
+const SRC={wifi:'Wi-Fi',lora:'LoRa',wired:'Wired',demo:'Demo mode'};
+Object.assign(B,{hsum:f=>{const v=health(f);return v>=75?t('Conditions are good. Keep monitoring.'):v>=50?t('Some readings need attention.'):t('Action needed — see the insights.')},wr1:f=>wx(f)?wx(f).rain1+'%':'—',et0:f=>wx(f)?wx(f).et0.toFixed(1)+' mm':'—',need:f=>{const n=etc(f);return n==null?'—':(n*f.ha*10).toFixed(0)+' m³'}});
+/* ---------- forms / modals ---------- */
+function modal(title,defs,ok){const m=document.createElement('div');m.className='modal';m.innerHTML=`<form class="mbox"><h3>${t(title)}</h3>${defs.map(d=>`<label>${t(d.l)}</label>${d.o?`<select name="${d.k}">${d.o.map(o=>`<option value="${o[0]}" ${o[0]==d.v?'selected':''}>${t(o[1])}</option>`).join('')}</select>`:`<input name="${d.k}" type="${d.t||'text'}" step="any" value="${d.v??''}">`}`).join('')}<div class="mact"><button type="button" class="btn soft" onclick="this.closest('.modal').remove()">${t('Cancel')}</button><button class="btn">${t('Save')}</button></div></form>`;m.onsubmit=e=>{e.preventDefault();ok(Object.fromEntries(new FormData(e.target)));m.remove();save();render()};document.body.append(m);m.querySelector('input,select').focus()}
+const icons=[['sprout','Sprout'],['leaf','Leaf'],['tree','Tree'],['flower','Flower']],fdefs=f=>[{k:'name',l:'Name',v:f.name},{k:'icon',l:'Icon',o:icons,v:f.icon},{k:'ha',l:'Area (ha)',t:'number',v:f.ha},{k:'zones',l:'Zones',t:'number',v:f.zones},{k:'key',l:'Feed ID',v:f.key},{k:'crop',l:'Crop',o:[['','—']].concat(Object.entries(CROPS).map(([k,c])=>[k,c[0]])),v:f.crop}];
+const cropSet=(f,o)=>{const ch=o.crop!==f.crop;Object.assign(f,o,{ha:+o.ha,zones:cl(+o.zones|0,1,12)});if(ch&&CROPS[f.crop]){f.low=CROPS[f.crop][1];f.high=CROPS[f.crop][2];toast(t(CROPS[f.crop][0])+': '+f.low+'–'+f.high+'% · pH '+CROPS[f.crop][3]+'–'+CROPS[f.crop][4])}};
+function addField(){const f=mkF({key:String.fromCharCode(65+S.fields.length),name:'New Field'});modal('Add field',fdefs(f),o=>{cropSet(f,o);S.fields.push(f);S.f=S.fields.length-1;fetchW(f)})}
+function editField(){const f=cur();modal('Edit',fdefs(f),o=>cropSet(f,o))}
+function delField(){if(S.fields.length<2)return toast('At least one field is required');if(confirm('Delete '+cur().name+'?')){S.fields.splice(S.f,1);S.f=0;save();render()}}
+const sdefs=s=>[{k:'n',l:'Name',v:s.n},{k:'ty',l:'Type',o:[['soil','Soil'],['weather','Weather'],['nutrient','Nutrient'],['light','Light'],['water','Water level'],['ph','pH']],v:s.ty},{k:'z',l:'Zone',t:'number',v:s.z}];
+function addSensor(){const f=cur(),s={id:Date.now(),n:'Sensor #'+(f.sensors.length+1),ty:'soil',z:1,bat:100};modal('Add sensor',sdefs(s),o=>f.sensors.push(Object.assign(s,o,{z:+o.z||1})))}
+function editSensor(i){const s=cur().sensors[i];modal('Edit',sdefs(s),o=>Object.assign(s,o,{z:+o.z||1}))}
+const delSensor=i=>{cur().sensors.splice(i,1);save();render()};
+function logReading(){const f=cur();modal('Log reading',[{k:'f',l:'Field',o:S.fields.map(x=>[x.id,x.name]),v:f.id},{k:'m',l:'Moisture',t:'number',v:f.m.toFixed(0)},{k:'t',l:'Temperature',t:'number',v:f.t.toFixed(1)},{k:'h',l:'Humidity',t:'number',v:f.h.toFixed(0)},{k:'ph',l:'pH',t:'number',v:(+f.ph).toFixed(1)},{k:'x',l:'Note',v:''}],o=>{const g=S.fields.find(x=>x.id==o.f)||f;Object.assign(g,{m:cl(+o.m,0,100),t:+o.t,h:+o.h,ph:+o.ph});S.log.unshift({ts:Date.now(),f:g.name,m:+o.m,t:+o.t,h:+o.h,ph:+o.ph,x:o.x});toast('✓')})}
+const addSched=()=>modal('Add schedule',[{k:'f',l:'Field',o:S.fields.map(x=>[x.key,x.name])},{k:'time',l:'Time',t:'time',v:'06:00'},{k:'dur',l:'Duration (min)',t:'number',v:30}],o=>S.sched.push({id:Date.now(),f:o.f,time:o.time,dur:+o.dur,on:true}));
+const addTask=()=>modal('Add task',[{k:'x',l:'Task'}],o=>S.tasks.push({id:Date.now(),x:o.x,d:false}));
+const dl=(n,x,m)=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([x],{type:m}));a.download=n;a.click()};
+const csv=()=>dl('agrosmart-log.csv','time,field,moisture,temperature,humidity,ph,note\n'+S.log.map(r=>[new Date(r.ts).toISOString(),r.f,r.m,r.t,r.h,r.ph,'"'+(r.x||'')+'"'].join(',')).join('\n'),'text/csv');
+const setS=(k,v)=>{S.set[k]=v;save();render()},inp=(k,e)=>{S.set[k]=e.type=='number'?+e.value:e.value;save();upd()};
+/* ---------- views ---------- */
+const head=(ti,su)=>`<header><h1>${t(ti)}<small>${su}</small></h1><div class="hc"><div class="pill"><span class="dot"></span><span data-b="feed"></span> · <span data-b="clock"></span></div><select class="lang" aria-label="Language" onchange="setS('lang',this.value)">${LG.map(l=>`<option value="${l[0]}" ${l[0]==S.set.lang?'selected':''}>${l[1]}</option>`).join('')}</select><button class="ibtn" title="${t('Dark mode')}" onclick="setS('theme','${S.set.theme=='dark'?'light':'dark'}')">${ic(S.set.theme=='dark'?'sun':'moon')}</button></div></header>`;
+const tabs=()=>`<div class="tabs">${S.fields.map((f,i)=>`<div class="tab ${i==S.f?'on':''}" onclick="S.f=${i};render()">${ic(f.icon,22)}<span>${f.name}<small>${f.ha} ha · ${f.sensors.length} ${t('Sensors')}</small></span></div>`).join('')}<div class="tab add" onclick="addField()">${ic('plus',18)} ${t('Add field')}</div></div>`;
+const kpi=(i,bg,col,l,b,sp,u)=>`<div class="card kpi" style="--ac:${col}"><div class="i" style="background:${bg};color:${col}">${ic(i,22)}</div><span>${t(l)}</span><div class="s"><b><span data-b="${b}"></span>${u}</b><span data-h="${sp}"></span></div></div>`;
+const V={
+dash(){const f=cur();return head('Dashboard',`${t('Good day,')} ${S.set.farmer} — ${t('Here is what is happening on your land right now')}`)+tabs()+
+ `<div class="grid g2"><div class="card hero"><div class="hrow"><div data-h="ring"></div><div style="flex:1;min-width:200px"><h2>${t('Farm health')} · ${f.name}</h2><p data-b="hsum"></p><div class="hchips" data-h="hchips"></div></div></div></div>
+ <div class="card"><h3><span class="t">${ic('target',18)} ${t('Smart insights')}</span></h3><div data-h="insights"></div></div></div>
+ <div class="grid g6" style="margin-top:18px">${kpi('thermo','rgba(255,143,122,.2)','#ee6a52','Avg Temperature','t','sp_t','')}${kpi('drop','rgba(124,200,240,.25)','#2f95d6','Soil Moisture','m','sp_m','%')}${kpi('wind','rgba(185,167,245,.25)','#8a72ea','Humidity','h','sp_h','%')}${kpi('sun','rgba(255,201,77,.25)','#d99a00','Light','light','sp_l',' lx')}${kpi('layers','rgba(79,176,230,.2)','#2f95d6','Water depth','wd','sp_w','')}${kpi('leaf','rgba(155,134,239,.2)','#8a72ea','Soil pH','phv','sp_p','')}</div>
+ <div class="grid g2" style="margin-top:18px"><div class="card"><h3><span class="t">${ic('chart',18)} ${t('Live Sensor Trends')}</span><span class="chips">${[['m','Moisture'],['t','Temp'],['h','Humidity']].map(([k,n])=>`<button class="chip ${k==S.metric?'on':''}" onclick="S.metric='${k}';render()">${t(n)}</button>`).join('')}</span></h3><div data-h="trend"></div></div>
+ <div class="card" style="text-align:center"><h3><span class="t">${ic('target',18)} ${t('Soil Moisture')}</span><span data-h="status"></span></h3>
+ <svg viewBox="0 0 200 118" style="width:100%;max-width:250px"><g data-h="arcs"></g><g data-r="needle" style="transform-origin:100px 100px;transition:transform 1.2s cubic-bezier(.4,1.4,.5,1)"><line x1="100" y1="100" x2="100" y2="30" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/></g><circle cx="100" cy="100" r="8" fill="var(--ink)"/><text x="100" y="117" text-anchor="middle" style="font-size:20px;font-weight:800;fill:var(--ink)"><tspan data-b="m"></tspan>%</text></svg>
+ <p style="font-size:13px;color:var(--mut);margin:8px 0 12px">${t('Pump ON below')} <b data-b="low"></b>% · ${t('Pump OFF above')} <b data-b="high"></b>%</p>
+ <div class="row"><span data-h="pstate"></span><div class="toggle" data-on="pump" onclick="manual(${S.f})"></div></div><div class="row"><span>${t('Mode')}</span><b data-b="mode"></b></div><div class="row"><span>${t('Crop')}</span><b>${CROPS[f.crop]?t(CROPS[f.crop][0]):'—'}</b></div></div></div>
+ <div class="grid g3" style="margin-top:18px"><div class="card"><h3><span class="t">${ic('globe',18)} ${t('Field Map')}</span></h3><div class="plots" data-h="zones"></div></div>
+ <div class="card"><h3><span class="t">${ic('cpu',18)} ${t('Active Sensors')}</span></h3><div data-h="sens"></div></div>
+ <div class="card"><h3><span class="t">${ic('cloud',18)} ${t('Weather & Location')}</span></h3><div style="text-align:center;color:var(--g4)" data-h="wicon"></div><div class="row"><span>${ic('pin',16)} <span data-b="wloc"></span></span><b data-b="wt"></b></div><div class="row"><span>${t('Rain chance')}</span><b data-b="wr"></b></div><div class="row"><span>${t('Rain tomorrow')}</span><b data-b="wr1"></b></div><div class="row"><span>${t('Wind')}</span><b data-b="ww"></b></div><div class="row"><span>${t('Evapotranspiration (ET₀)')}</span><b data-b="et0"></b></div><div class="row"><span>${t('Crop water need today')}</span><b style="color:var(--g4)" data-b="need"></b></div><div class="row"><span>${t('Water saved')}</span><b style="color:var(--g4)" data-b="saved"></b></div><br><button class="btn soft w" onclick="logReading()">${ic('edit',16)} ${t('Log reading')}</button></div></div>`},
+irr(){return head('Irrigation',t('Smart Schedule'))+`<div class="grid g3">${S.fields.map((f,i)=>`<div class="card"><h3><span class="t">${ic(f.icon,18)} ${f.name}</span><span class="pill" style="box-shadow:none" data-h="pstate" data-f="${i}"></span></h3>
+ <div class="seg"><button data-on="auto" data-f="${i}" onclick="setMode(${i},'auto')">${t('Auto')}</button><button data-on="manual" data-f="${i}" onclick="setMode(${i},'manual')">${t('Manual')}</button></div>
+ <label>${t('Pump ON below')}: <b data-b="low" data-f="${i}"></b>%</label><input type="range" min="10" max="60" value="${f.low}" oninput="S.fields[${i}].low=+this.value;upd();save()">
+ <label>${t('Pump OFF above')}: <b data-b="high" data-f="${i}"></b>%</label><input type="range" min="30" max="90" value="${f.high}" oninput="S.fields[${i}].high=+this.value;upd();save()">
+ <div style="margin:14px 0"><div class="bar"><i data-w="m" data-f="${i}"></i></div><small style="color:var(--mut)">${t('Soil Moisture')} <b data-b="m" data-f="${i}"></b>%</small></div>
+ <div class="row"><span>${t('Run time')}</span><b data-b="run" data-f="${i}"></b></div><div class="row"><span>${t('Water used')}</span><b data-b="water" data-f="${i}"></b></div><br><div data-h="pbtn" data-f="${i}"></div></div>`).join('')}</div>
+ <div class="grid g2" style="margin-top:18px"><div class="card"><h3><span class="t">${ic('calendar',18)} ${t('Smart Schedule')}</span><button class="btn sm" onclick="addSched()">${ic('plus',14)} ${t('Add schedule')}</button></h3>${S.sched.map((s,i)=>`<div class="row"><span><b>${(S.fields.find(f=>f.key==s.f)||{name:s.f}).name}</b><br><small>${s.time} · ${s.dur} min</small></span><span class="acts"><div class="toggle ${s.on?'on':''}" onclick="S.sched[${i}].on=!S.sched[${i}].on;save();render()"></div><button class="btn sm soft" onclick="S.sched.splice(${i},1);save();render()">${ic('trash',14)}</button></span></div>`).join('')||`<small>${t('No entries yet')}</small>`}</div>
+ <div class="card" style="text-align:center"><h3><span class="t">${ic('drop',18)} ${t('Water Tank')}</span></h3><div class="tank"><div data-g="tank"></div></div><p style="margin:10px 0;font-weight:700" data-b="tank"></p><button class="btn soft sm" onclick="S.used=0;save();upd()">${ic('refresh',14)} ${t('Refill')}</button></div></div>`},
+farm(){const f=cur(),mu=`https://maps.google.com/maps?q=${f.loc.lat},${f.loc.lng}&z=15&t=${S.mt}&output=embed`;return head('Fields & Sensors',t('Sensor Network'))+tabs()+
+ `<div class="grid g11"><div class="grid"><div class="card"><h3><span class="t">${ic(f.icon,18)} ${t('Field Details')}</span><span class="acts"><button class="btn sm soft" onclick="editField()">${ic('edit',14)}</button><button class="btn sm stop" onclick="delField()">${ic('trash',14)}</button></span></h3><div class="row"><span>${t('Name')}</span><b>${f.name}</b></div><div class="row"><span>${t('Area (ha)')}</span><b>${f.ha}</b></div><div class="row"><span>${t('Zones')}</span><b>${f.zones}</b></div><div class="row"><span>${t('Feed ID')}</span><b>${f.key}</b></div><div class="row"><span>${t('Crop')}</span><b>${CROPS[f.crop]?t(CROPS[f.crop][0])+' · '+CROPS[f.crop][1]+'–'+CROPS[f.crop][2]+'% · pH '+CROPS[f.crop][3]+'–'+CROPS[f.crop][4]:'—'}</b></div><small style="color:var(--mut)">${t('Crop presets are starting values; tune thresholds to your soil after calibration.')}</small></div>
+ <div class="card"><h3><span class="t">${ic('cpu',18)} ${t('Sensors')}</span><button class="btn sm" onclick="addSensor()">${ic('plus',14)} ${t('Add sensor')}</button></h3>${f.sensors.map((s,i)=>`<div class="row"><span style="display:flex;gap:10px;align-items:center"><span style="color:var(--g4)">${ic(sic[s.ty],20)}</span><span><b>${s.n}</b><br><small>${t(TYL[s.ty])} · ${t('Zone')} ${s.z} · ${s.bat|0}%</small></span></span><span class="acts"><button class="btn sm soft" onclick="editSensor(${i})">${ic('edit',14)}</button><button class="btn sm soft" onclick="delSensor(${i})">${ic('trash',14)}</button></span></div>`).join('')}</div></div>
+ <div class="card"><h3><span class="t">${ic('pin',18)} ${t('Location')}</span><a class="chip" target="_blank" href="https://www.google.com/maps/search/?api=1&query=${f.loc.lat},${f.loc.lng}">${t('Open in Google Maps')}</a></h3>
+ <div style="display:flex;gap:8px"><input type="text" id="lq" placeholder="${t('Search place, paste Google Maps link, or lat,lng')}" onkeydown="event.key=='Enter'&&setLoc()"><button class="btn" onclick="setLoc()">${t('Apply')}</button><button class="btn soft" title="GPS" onclick="gps()">${ic('target',18)}</button></div>
+ <p style="margin:10px 0;font-size:13px;color:var(--mut)">${ic('pin',14)} <b data-b="wloc"></b> · <span data-b="coords"></span> · ${t('Weather')}: <b data-b="wt"></b> · ${t('Rain chance')} <b data-b="wr"></b></p>
+ <div class="seg"><button class="${S.mt=='m'?'on':''}" onclick="S.mt='m';render()">${t('Map')}</button><button class="${S.mt=='k'?'on':''}" onclick="S.mt='k';render()">${t('Satellite')}</button></div><iframe src="${mu}" loading="lazy" allowfullscreen></iframe></div></div>`},
+an(){const f=cur(),b=S.be;return head('Analytics',t('Water saved total')+': '+S.fields.reduce((a,f)=>a+f.saved,0).toFixed(0)+' L')+tabs()+
+ `<div class="grid g2"><div class="card"><h3><span class="t">${ic('drop',18)} ${t('Weekly Water Usage vs Saved (L)')}</span></h3><div data-h="bars"></div><small style="color:var(--mut)"><b style="color:#7cc8f0">■</b> ${t('Used')} · <b style="color:#6fd09a">■</b> ${t('Saved')} · ${t('faded bars = demo sample data; real days are recorded automatically')}. ${t('Saved = used × saving% ÷ (100 − saving%), from Farmer ROI.')}</small></div><div class="card"><h3><span class="t">${ic('chart',18)} ${t('Soil Moisture – 24h')}</span></h3><div data-h="day"></div></div></div>
+ <div class="grid g4" style="margin-top:18px">${[['drop','Water saved total','saved'],['power','Pump run total','runtot'],['shield','Estimated cost saved','cost']].map(k=>`<div class="card kpi"><div class="i" style="background:var(--g1);color:var(--g4)">${ic(k[0],22)}</div><span>${t(k[1])}</span><b style="font-size:24px" data-b="${k[2]}"></b></div>`).join('')}</div>
+ <div class="card" style="margin-top:18px" id="fin"></div>`},
+log(){return head('Data Log',t('Manual Readings'))+`<div class="grid g2"><div class="card"><h3><span class="t">${ic('edit',18)} ${t('Manual Readings')}</span><span class="acts"><button class="btn sm" onclick="logReading()">${ic('plus',14)} ${t('Log reading')}</button><button class="btn sm soft" onclick="csv()">${ic('download',14)} ${t('Export CSV')}</button></span></h3>${S.log.length?`<table><tr><th>${t('Time')}</th><th>${t('Field')}</th><th>%</th><th>°C</th><th>H%</th><th>pH</th><th>${t('Note')}</th><th></th></tr>${S.log.map((r,i)=>`<tr><td>${new Date(r.ts).toLocaleString([], {dateStyle:'short',timeStyle:'short'})}</td><td>${r.f}</td><td>${r.m}</td><td>${r.t}</td><td>${r.h}</td><td>${r.ph}</td><td>${r.x||''}</td><td><button class="btn sm soft" onclick="S.log.splice(${i},1);save();render()">${ic('x',12)}</button></td></tr>`).join('')}</table>`:`<small>${t('No entries yet')}</small>`}</div>
+ <div class="card"><h3><span class="t">${ic('list',18)} ${t('Tasks')}</span><button class="btn sm" onclick="addTask()">${ic('plus',14)} ${t('Add task')}</button></h3>${S.tasks.map((k,i)=>`<div class="row"><span style="display:flex;gap:10px;align-items:center;cursor:pointer;${k.d?'text-decoration:line-through;opacity:.6':''}" onclick="S.tasks[${i}].d=!S.tasks[${i}].d;save();render()"><span style="color:var(--g4)">${ic(k.d?'check':'target',18)}</span>${k.x}</span><button class="btn sm soft" onclick="S.tasks.splice(${i},1);save();render()">${ic('trash',14)}</button></div>`).join('')}</div></div>`},
+al(){return head('Alerts',t('Active alerts')+': '+(S.alerts.filter(a=>a.s=='warn'||a.s=='bad').length))+`<div class="card"><h3><span class="t">${ic('bell',18)} ${t('Alerts')}</span><button class="btn sm soft" onclick="S.alerts=[];render()">${t('Clear')}</button></h3>${S.alerts.map(a=>`<div class="alert" style="border-inline-start:5px solid ${{ok:'#1f9d5a',warn:'#ffc94d',bad:'#ee6a52',info:'#7cc8f0'}[a.s]}"><span style="color:var(--g4)">${ic(a.i,22)}</span>${a.x}<time>${new Date(a.ts).toLocaleTimeString()}</time></div>`).join('')||`<small>${t('No entries yet')}</small>`}</div>`},
+set(){const s=S.set,n=(k,l)=>`<label>${t(l)}</label><input type="number" value="${s[k]}" onchange="inp('${k}',this)">`,tx=(k,l,p='')=>`<label>${t(l)}</label><input type="text" value="${s[k]}" placeholder="${p}" onchange="inp('${k}',this)">`;return head('Settings',t('Profile & Display'))+
+ `<div class="grid g3"><div class="card"><h3><span class="t">${ic('sliders',18)} ${t('Profile & Display')}</span></h3>${tx('farmer','Farmer name')}${tx('farm','Farm name')}<div class="row"><span>${t('Temperature unit')}</span><div class="seg"><button class="${s.unit=='C'?'on':''}" onclick="setS('unit','C')">°C</button><button class="${s.unit=='F'?'on':''}" onclick="setS('unit','F')">°F</button></div></div><div class="row"><span>${t('Dark mode')}</span><div class="toggle ${s.theme=='dark'?'on':''}" onclick="setS('theme','${s.theme=='dark'?'light':'dark'}')"></div></div><div class="row"><span>${t('Notifications')}</span><div class="toggle ${s.notif?'on':''}" onclick="setS('notif',${!s.notif})"></div></div></div>
+ <div class="card"><h3><span class="t">${ic('shield',18)} ${t('Alert thresholds')}</span></h3>${n('dry','Dry alert level (%)')}${n('hot','High temperature (°C)')}${n('bat','Low battery (%)')}${n('maxrun','Max pump run (s)')}${n('cap','Tank capacity (L)')}${n('cost','Cost per 1000 L (PKR)')}${n('phlo','Min pH')}${n('phhi','Max pH')}${n('wdeep','Max water depth (cm)')}${n('rainSkip','Pause irrigation if rain chance ≥ (%)')}<small style="color:var(--mut)">${t('0 = never pause. The pump still starts if soil falls below the dry alert level.')}</small></div>
+ <div class="card"><h3><span class="t">${ic('wifi',18)} ${t('Real Data Feed')}</span></h3>${tx('ep','Data URL (JSON)','https://your-server/api/sensors')}${tx('cmd','Command URL (optional)','https://your-server/api/pump')}<p style="font-size:12px;color:var(--mut);margin:10px 0">${t('Sample payload')} (key = ${t('Feed ID')}):</p><pre>{"A":{"moisture":48,"temperature":25.3,
+ "humidity":66,"ph":6.8,"light":820,
+ "ultrasonic_cm":105,
+ "battery":88,"pump":false}}
+
+// raw keys also accepted (app calibrates):
+// "moisture_raw":2150, "ph_v":2.48,
+// "echo_us":6120</pre><p style="font-size:12px;color:var(--mut);margin-top:8px">POST → {"field":"A","pump":true}</p></div>
+ <div class="card"><h3><span class="t">${ic('wifi',18)} MQTT live link (ESP32 / Wokwi)</span></h3><div class="row"><span>Connect to ESP32 over MQTT</span><div class="toggle ${s.mqOn?'on':''}" onclick="mqToggle()"></div></div>${tx('mqUrl','Broker WebSocket URL','wss://broker.hivemq.com:8884/mqtt')}${tx('mqTop','Topic prefix (same as in ESP32 code)','agrosmart/pieas-demo-1')}<div style="margin:10px 0"><button class="btn soft" onclick="mqStart()">${ic('refresh',16)} Reconnect</button></div><p style="font-size:13px;margin:6px 0"><b>Status:</b> <span data-b="mqst"></span></p><p style="font-size:12px;color:var(--mut);margin:6px 0">ESP32 publishes sensor JSON to <code>&lt;prefix&gt;/data</code>. The app sends pump commands to <code>&lt;prefix&gt;/cmd/&lt;Feed ID&gt;</code> and reads the device's LED confirmation from <code>&lt;prefix&gt;/ack</code>.</p></div>
+ <div class="card"><h3><span class="t">${ic('download',18)} ${t('Backup')}</span></h3><div style="display:grid;gap:10px"><button class="btn soft" onclick="dl('agrosmart-backup.json',localStorage.getItem(SK)||'{}','application/json')">${ic('download',16)} ${t('Export backup')}</button><label class="btn soft" style="margin:0">${ic('upload',16)} ${t('Import backup')}<input type="file" accept=".json" hidden onchange="const r=new FileReader();r.onload=()=>{localStorage.setItem(SK,r.result);location.reload()};r.readAsText(this.files[0])"></label><button class="btn stop" onclick="confirm('Reset?')&&((localStorage.removeItem(SK),localStorage.removeItem('agrosmart4')),location.reload())">${ic('trash',16)} ${t('Reset all')}</button></div></div></div>`}};
+function be(){const g=k=>{const v=+$('#be_'+k).value;S.be[k]=v;return v},p=g('p'),v=g('v'),f=g('f'),c=p-v;save();$('#beo').innerHTML=[['Contribution/unit','PKR '+c],['Break-even units',c>0?Math.ceil(f/c):'—'],['Margin',p?(c/p*100).toFixed(0)+'%':'—'],['Break-even revenue',c>0?'PKR '+(Math.ceil(f/c)*p).toLocaleString():'—']].map(x=>`<div class="card kpi" style="padding:14px"><span>${t(x[0])}</span><b style="font-size:22px;color:${c>0?'var(--g5)':'#e5604a'}">${x[1]}</b></div>`).join('')}
+/* ---------- v3: water table, pH, LoRa, solar, cameras, integration, languages ---------- */
+const LG=[['en','English'],['ur','اردو'],['bn','বাংলা'],['ps','پښتو'],['pa','پنجابی'],['sd','سنڌي']];
+const TR={bn:{},ps:{},pa:{},sd:{}};
+`Dashboard||ড্যাশবোর্ড|ډشبورډ|ڈیش بورڈ|ڊيش بورڊ
+Irrigation||সেচ|اوبول|آبپاشی|آبپاشي
+Fields & Sensors||জমি ও সেন্সর|پټي او سینسرونه|کھیت تے سینسر|ٻنيون ۽ سينسر
+Analytics||বিশ্লেষণ|تحلیل|تجزیہ|تجزيو
+Data Log||ডেটা লগ|د معلوماتو لاګ|ڈیٹا لاگ|ڊيٽا لاگ
+Alerts||সতর্কতা|خبرداریان|الرٹس|الرٽ
+Settings||সেটিংস|تنظیمات|ترتیباں|سيٽنگون
+Good day,||শুভ দিন,|ورځ مو بخیر،|سلام،|سلام،
+Soil Moisture||মাটির আর্দ্রতা|د خاورې لندوالی|مٹی دی نمی|مٽيءَ جي نمي
+Humidity||বাতাসের আর্দ্রতা|د هوا لندوالی|ہوا دی نمی|هوا جي نمي
+Light||আলো|رڼا|روشنی|روشني
+Avg Temperature||গড় তাপমাত্রা|منځنی تودوخه|اوسط درجہ حرارت|سراسري گرمي
+Moisture||আর্দ্রতা|لندوالی|نمی|نمي
+Pump running||পাম্প চলছে|پمپ چلیږي|پمپ چل رہیا اے|پمپ هلي پيو
+Pump idle||পাম্প বন্ধ|پمپ بند دی|پمپ بند اے|پمپ بند آهي
+Start Now||এখনই চালু করুন|همدا اوس پیل کړئ|ہُݨ شروع کرو|هاڻي شروع ڪريو
+Stop Irrigation||সেচ বন্ধ করুন|اوبول ودروئ|آبپاشی روکو|آبپاشي بند ڪريو
+Add field||জমি যোগ করুন|پټی اضافه کړئ|کھیت شامل کرو|ٻنيءَ شامل ڪريو
+Dry||শুষ্ক|وچ|سکا|سڪو
+Wet||ভেজা|لند|گِلا|آلو
+Optimal||সর্বোত্তম|غوره|بہترین|بهترين
+Auto||স্বয়ংক্রিয়|اتومات|آپوں آپ|خودڪار
+Manual||ম্যানুয়াল|لاسي|ہتھوں|دستي
+Weather & Location||আবহাওয়া ও অবস্থান|هوا او موقعیت|موسم تے تھاں|موسم ۽ جڳهه
+Field Map||জমির মানচিত্র|د پټي نقشه|کھیت دا نقشہ|ٻنيءَ جو نقشو
+Active Sensors||সক্রিয় সেন্সর|فعال سینسرونه|چالو سینسر|فعال سينسر
+Water Tank||পানির ট্যাংক|د اوبو ټانک|پانی دی ٹینکی|پاڻيءَ جي ٽانڪي
+Save||সংরক্ষণ|ثبت کړئ|محفوظ کرو|محفوظ ڪريو
+Cancel||বাতিল|لغوه کړئ|منسوخ کرو|رد ڪريو
+Sensors||সেন্সর|سینسرونه|سینسر|سينسر
+Add sensor||সেন্সর যোগ করুন|سینسر اضافه کړئ|سینسر شامل کرو|سينسر شامل ڪريو
+Language||ভাষা|ژبه|زبان|ٻولي
+Soil & Water|مٹی اور پانی|মাটি ও পানি|خاوره او اوبه|مٹی تے پانی|مٽي ۽ پاڻي
+Network & Power|نیٹ ورک اور بجلی|নেটওয়ার্ক ও বিদ্যুৎ|شبکه او بریښنا|نیٹ ورک تے بجلی|نيٽورڪ ۽ بجلي
+Cameras|کیمرے|ক্যামেরা|کیمرې|کیمرے|ڪيمرا
+Underground water level|زیرِ زمین پانی کی سطح|মাটির নিচে পানির স্তর|د ځمکې لاندې د اوبو کچه|زمین ہیٹھلے پانی دی سطح|زمين هيٺان پاڻي جي سطح
+Water depth|پانی کی گہرائی|পানির গভীরতা|د اوبو ژوروالی|پانی دی ڈونگھائی|پاڻي جي کوٽائي
+Pipe length (cm)|پائپ کی لمبائی (سینٹی میٹر)|পাইপের দৈর্ঘ্য (সেমি)|د پایپ اوږدوالی (سانتي میتر)|پائپ دی لمبائی (سنٹی میٹر)|پائپ جي ڊگھائي (سينٽي ميٽر)
+Hole spacing (cm)|سوراخوں کا فاصلہ (سینٹی میٹر)|ছিদ্রের দূরত্ব (সেমি)|د سوریو واټن (سانتي میتر)|سوراخاں دا فاصلہ (سنٹی میٹر)|سوراخن جو فاصلو (سينٽي ميٽر)
+Sensor height (cm)|سینسر کی اونچائی (سینٹی میٹر)|সেন্সর বসানোর উচ্চতা (সেমি)|د سینسر لوروالی (سانتي میتر)|سینسر دی اچائی (سنٹی میٹر)|سينسر جي اوچائي (سينٽي ميٽر)
+Water reaches hole|پانی اس سوراخ تک ہے|পানি এই ছিদ্র পর্যন্ত আছে|اوبه دې سوري ته رسیدلي|پانی اس سوراخ تک اے|پاڻي هن سوراخ تائين آهي
+Ultrasonic distance|الٹراسونک فاصلہ|আল্ট্রাসনিক দূরত্ব|الټراسونیک واټن|الٹراسونک فاصلہ|الٽراسونڪ فاصلو
+Water column (cm)|پانی کا کالم (سینٹی میٹر)|পানির স্তম্ভ (সেমি)|د اوبو ستون (سانتي میتر)|پانی دا کالم (سنٹی میٹر)|پاڻي جو ڪالم (سينٽي ميٽر)
+Water depth|پانی کی گہرائی|পানির গভীরতা|د اوبو ژوروالی|پانی دی ڈونگھائی|پاڻي جي کوٽائي
+Soil pH|مٹی کا pH|মাটির pH|د خاورې pH|مٹی دا pH|مٽيءَ جو pH
+Ideal range|بہترین حد|আদর্শ সীমা|غوره حد|بہترین حد|بهترين حد
+Acidic|تیزابی|অম্লীয়|تیزابي|تیزابی|تيزابي
+Alkaline|اساسی|ক্ষারীয়|القلي|کھارا|اساسي
+Calibrate pH|pH کیلیبریٹ کریں|pH ক্যালিব্রেট করুন|pH کیلیبریټ کړئ|pH کیلیبریٹ کرو|pH ڪيليبريٽ ڪريو
+LoRa Network|لورا نیٹ ورک|লোরা নেটওয়ার্ক|لورا شبکه|لورا نیٹ ورک|لورا نيٽورڪ
+Connected devices|منسلک آلات|সংযুক্ত ডিভাইস|نښلول شوي وسایل|جڑے ہوئے آلے|ڳنڍيل ڊوائيس
+Online|آن لائن|অনলাইন|آنلاین|آن لائن|آن لائن
+Offline|آف لائن|অফলাইন|آف لاین|آف لائن|آف لائن
+Solar Power|شمسی توانائی|সৌরবিদ্যুৎ|شمسي بریښنا|شمسی بجلی|شمسي بجلي
+Panel (W)|پینل (واٹ)|প্যানেল (ওয়াট)|پینل (واټ)|پینل (واٹ)|پينل (واٽ)
+Battery|بیٹری|ব্যাটারি|بیټرۍ|بیٹری|بيٽري
+Charging|چارج ہو رہی ہے|চার্জ হচ্ছে|چارج کیږي|چارج ہو رئی اے|چارج ٿي رهي آهي
+Discharging|ڈسچارج ہو رہی ہے|ডিসচার্জ হচ্ছে|ډیسچارج کیږي|ڈسچارج ہو رئی اے|ڊسچارج ٿي رهي آهي
+Backup (days)|بیک اپ (دن)|ব্যাকআপ (দিন)|بیک اپ (ورځې)|بیک اپ (دیہاڑے)|بيڪ اپ (ڏينهن)
+Solar sizing calculator|شمسی سائزنگ کیلکولیٹر|সোলার সাইজিং ক্যালকুলেটর|د شمسي سایز کیلکولیټر|شمسی سائزنگ کیلکولیٹر|شمسي سائيزنگ ڪيلڪيوليٽر
+Daily energy|روزانہ توانائی|দৈনিক শক্তি|ورځنی انرژي|روزانہ توانائی|روزاني توانائي
+Add device|ڈیوائس شامل کریں|ডিভাইস যোগ করুন|وسیله اضافه کړئ|ڈیوائس شامل کرو|ڊوائيس شامل ڪريو
+Add camera|کیمرہ شامل کریں|ক্যামেরা যোগ করুন|کیمره اضافه کړئ|کیمرہ شامل کرو|ڪيمرو شامل ڪريو
+Stream URL|اسٹریم URL|স্ট্রিম URL|سټریم URL|اسٹریم URL|اسٽريم URL
+Stream type|اسٹریم کی قسم|স্ট্রিমের ধরন|د سټریم ډول|اسٹریم دی قسم|اسٽريم جو قسم
+No cameras yet|ابھی کوئی کیمرہ نہیں|এখনও কোনো ক্যামেরা নেই|تر اوسه کیمره نشته|ہالے کوئی کیمرہ نئیں|اڃا ڪو ڪيمرو ناهي
+Refresh|ریفریش|রিফ্রেশ|تازه کړئ|ریفریش|ريفريش
+Water table too deep|پانی کی سطح بہت نیچے ہے|পানির স্তর অনেক নিচে|د اوبو کچه ډیره ټيټه ده|پانی دی سطح بوہت تھلے اے|پاڻي جي سطح تمام هيٺ آهي
+pH out of range|pH حد سے باہر|pH সীমার বাইরে|pH له حده بهر دی|pH حد توں باہر|pH حد کان ٻاهر`.split('\n').forEach(r=>{const[e,u,b,p,a,d]=r.split('|');if(u)UR[e]=u;TR.bn[e]=b;TR.ps[e]=p;TR.pa[e]=a;TR.sd[e]=d});
+const esc=x=>x.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+/* data ingest: app polls JSON from the main feed and from every device/gateway with an http(s) address */
+const ING=[['moisture','m'],['temperature','t'],['humidity','h'],['ph','ph'],['light','light'],['water_level_cm','wd']],isHttp=u=>/^https?:/.test(u||'');
+/* v5 ingest: range check → median-of-5 filter (rejects spikes) → calibration → temperature compensation */
+const med=a=>{const b=[...a].sort((x,y)=>x-y),n=b.length;return n%2?b[n>>1]:(b[n/2-1]+b[n/2])/2};
+const RNG={m:[0,100],t:[-20,60],h:[0,100],ph:[0,14],light:[0,200000],wd:[0,5000]};
+function put(f,k,x){x=+x;const r=RNG[k];if(!isFinite(x)||x<r[0]||x>r[1]){f.badRead=(f.badRead||0)+1;return}f._q=f._q||{};f.badRead=0;const q=f._q[k]=(f._q[k]||[]).concat(x).slice(-5);f[k]=med(q)}
+function ing(f,v,src){f.live=Date.now();f.src=src||'wifi';
+ if(v.temperature!=null)put(f,'t',v.temperature);
+ if(v.moisture_raw!=null){const{dry,wet}=f.mcal;put(f,'m',cl((dry-v.moisture_raw)/((dry-wet)||1)*100,0,100))}else if(v.moisture!=null)put(f,'m',v.moisture);
+ [['humidity','h'],['light','light']].forEach(([a,b])=>v[a]!=null&&put(f,b,v[a]));
+ let ph=v.ph!=null?+v.ph:v.ph_v!=null?f.cal.m*v.ph_v+f.cal.c:null;
+ if(ph!=null){if(v.ph_v!=null)ph=7+(ph-7)*298.15/(f.t+273.15);put(f,'ph',cl(ph,0,14))}   // Nernst slope ∝ absolute temperature
+ let us=v.ultrasonic_cm!=null?+v.ultrasonic_cm:v.echo_us!=null?v.echo_us*(331.3+.606*f.t)/2/1e4:null;   // speed of sound corrected for air temperature
+ if(us!=null&&us>0)put(f,'wd',cl(us-f.pipe.off,0,f.pipe.len));else if(v.water_level_cm!=null)put(f,'wd',v.water_level_cm);
+ if(v.pump!=null)f.pump=!!v.pump;if(v.battery!=null)f.sensors.forEach(s=>s.bat=+v.battery)}
+function feed(j,src='wifi'){Object.entries(j.fields||j).forEach(([k,v])=>{if(k=='devices'||typeof v!='object')return;const f=S.fields.find(x=>x.key==k);if(f){ing(f,v,src);const d=S.dev.find(x=>x.f==k&&x.link=='lora'&&x.hw!='LoRa Gateway');if(d&&src=='lora'){d.seen=Date.now();delete d.demo;['rssi','snr'].forEach(a=>v[a]!=null&&(d[a]=+v[a]))}}});Object.entries(j.devices||{}).forEach(([k,v])=>{const d=S.dev.find(x=>x.addr==k||x.n==k);if(d){d.seen=Date.now();['rssi','snr'].forEach(a=>v[a]!=null&&(d[a]=+v[a]));if(v.battery!=null)d.bat=+v.battery;if(v.solar_w!=null)d.gen=+v.solar_w}})}
+async function poll(){for(const d of S.dev){if(!isHttp(d.addr))continue;try{const j=await(await fetch(d.addr,{cache:'no-store'})).json();d.seen=Date.now();['rssi','snr'].forEach(a=>j[a]!=null&&(d[a]=+j[a]));if(d.hw=='LoRa Gateway')feed(j,'lora');else{const f=S.fields.find(x=>x.key==d.f);f&&ing(f,j,d.link)}}catch(e){}}
+ const u=S.set.ep,gw=S.dev.some(d=>d.hw=='LoRa Gateway'&&isHttp(d.addr)&&Date.now()-d.seen<20000),any=S.dev.some(d=>isHttp(d.addr)&&Date.now()-d.seen<20000);
+ if(mqLive()){S.feed='Live feed';if(!u)return}
+ if(!navigator.onLine&&!any){S.feed='Offline (cached)';return}
+ if(!u){S.feed=any?'Live feed':'Demo mode';return}
+ try{feed(await(await fetch(u,{cache:'no-store'})).json(),'wifi');S.feed='Live feed'}catch(e){S.feed=S.set.fo&&gw?'LoRa fallback':'Feed error'}}
+function devSim(d){if(!d.demo)return;const f=S.fields.find(x=>x.key==d.f)||S.fields[0],g=d.panel*cl(f.light/1000,0,1)*.75;d.gen=g;d.seen=Date.now();d.rssi=cl(d.rssi+rnd(-1.5,1.5),-120,-45);d.snr=cl(d.snr+rnd(-.6,.6),-15,12);if(d.panel&&d.wh)d.bat=cl(d.bat+(g-d.ma*3.7/1000)/d.wh*100*(2.5/3600)*60,2,100)}
+/* underground water: perforated pipe cross-section, ultrasonic sensor on top */
+const ugSvg=f=>{const{len,gap}=f.pipe,Y=d=>46+d/len*250,yw=Y(cl(f.wd,0,len)),n=Math.floor(len/gap),st=Math.ceil(n/8);let h='';for(let i=1;i<=n;i++){const d=i*gap,y=Y(d),c=d>=f.wd?'#4fb0e6':'#9db8a9';h+=`<rect x="132" y="${y-2}" width="8" height="4" fill="${c}"/><rect x="180" y="${y-2}" width="8" height="4" fill="${c}"/>`+(i%st==0?`<text x="124" y="${y+4}" text-anchor="end">${d}</text>`:'')}
+ return `<svg viewBox="0 0 320 330" style="width:100%;max-width:340px"><rect x="10" y="46" width="300" height="250" fill="rgba(160,110,60,.16)"/><rect x="10" y="${yw}" width="300" height="${296-yw}" fill="#4fb0e6" opacity=".22"/><line x1="10" x2="310" y1="46" y2="46" stroke="#8a6a3d" stroke-width="3"/><text x="14" y="38">${t('Soil')}</text><rect x="140" y="30" width="40" height="266" rx="4" fill="var(--w)" stroke="var(--g4)" stroke-width="2"/><rect x="141" y="${yw}" width="38" height="${296-yw}" fill="#4fb0e6" opacity=".75"/>${h}<rect x="146" y="8" width="28" height="16" rx="4" fill="var(--g5)"/><line x1="160" x2="160" y1="26" y2="${yw}" stroke="#d99a00" stroke-width="2" stroke-dasharray="4 4"/><text x="196" y="${yw+4}" style="font-weight:700;fill:var(--ink)">${f.wd.toFixed(0)} cm</text></svg>`};
+Object.assign(B,{wd:f=>f.wd.toFixed(0)+' cm',us:f=>(f.wd+f.pipe.off).toFixed(0)+' cm',hole:f=>{const k=Math.ceil(f.wd/f.pipe.gap);return k*f.pipe.gap>f.pipe.len?'—':'#'+k+' ('+k*f.pipe.gap+' cm)'},phv:f=>(+f.ph).toFixed(2),sub:f=>{const n=Math.floor(f.pipe.len/f.pipe.gap),k=Math.max(1,Math.ceil(f.wd/f.pipe.gap));return Math.max(0,n-k+1)+' / '+n},
+ wrate:f=>{const a=f.hw,d=a[a.length-1]-a[Math.max(0,a.length-20)];return (d>0?'▲ ':d<0?'▼ ':'')+Math.abs(d).toFixed(1)+' cm'},srcl:f=>t(SRC[f.src]||'Demo mode')+(f.live?' · '+ago(f.live):'')});
+Object.assign(Wd,{ph:f=>cl((f.ph-4)/5*100,0,100)});
+Object.assign(H,{ug:ugSvg,wc:f=>line(f.hw,'#4fb0e6',{id:'g6',h:200,min:0,max:f.pipe.len,u:' cm'}),phc:f=>line(f.hp,'#8a72ea',{id:'g5',h:200,min:4,max:9,band:phR(f)}),
+ phs:f=>{const p=+f.ph,[lo,hi]=phR(f),[n,c]=p<lo?['Acidic','#ee6a52']:p>hi?['Alkaline','#8a72ea']:['Optimal','#1f9d5a'];return `<span style="color:${c};font-weight:700">● ${t(n)}</span>`},
+ sp_w:f=>spark(f.hw.map(v=>f.pipe.len-v),'#4fb0e6'),sp_p:f=>spark(f.hp,'#8a72ea'),
+ devs:()=>S.dev.map((d,i)=>{const on=Date.now()-d.seen<120000;return `<div class="row"><span><b>${d.n}</b> <span class="lnk ${d.link=='lora'?'lo':''}">${{lora:'LoRa',wifi:'Wi-Fi',wired:'Wired'}[d.link]}</span><br><small>${d.hw}${d.f?' · '+t('Field')+' '+d.f:''}${d.addr?' · '+d.addr:''}</small></span><span style="text-align:end;font-size:12px"><b style="color:${on?'#1f9d5a':'#ee6a52'}">● ${t(on?'Online':'Offline')}</b><br><small>${d.rssi.toFixed(0)} dBm${d.link=='lora'?' · SNR '+d.snr.toFixed(0):''} <span class="q ${lq(d)}">${t({g:'Good',f:'Fair',w:'Weak'}[lq(d)])}</span><br>${t('Last update')}: ${d.seen?ago(d.seen):'—'}</small></span><span class="acts"><button class="btn sm soft" title="Test" onclick="testDev(${i})">${ic('refresh',14)}</button><button class="btn sm soft" title="Code" onclick="devCode(${i})">${ic('code',14)}</button><button class="btn sm soft" onclick="editDev(${i})">${ic('edit',14)}</button><button class="btn sm soft" onclick="delDev(${i})">${ic('trash',14)}</button></span></div>`}).join('')||`<small>${t('No entries yet')}</small>`,
+ sol:()=>S.dev.filter(d=>d.panel>0).map(d=>{const ld=d.ma*3.7/1000,ch=(d.gen||0)>ld;return `<div style="margin-bottom:14px"><div class="row" style="border:none;padding:4px 0"><span><b>${d.n}</b> <small>${d.panel} W · ${d.wh} Wh</small></span><small>${ic(ch?'sun':'moon',14)} ${t(ch?'Charging':'Discharging')} · ${(d.gen||0).toFixed(1)} W</small></div><div class="bar"><i style="width:${cl(d.bat,0,100)}%;${d.bat<S.set.bat?'background:#ee6a52':''}"></i></div><small style="color:var(--mut)">${t('Battery')} ${d.bat.toFixed(0)}% · ${t('Backup (days)')}: ${d.wh&&ld?(d.wh*cl(d.bat,0,100)/100/(ld*24)).toFixed(1):'—'}</small></div>`}).join('')||`<small>${t('No entries yet')}</small>`});
+/* LoRa link budget: SX127x sensitivity @125 kHz, log-distance path loss, Semtech time-on-air formula */
+const SENS={7:-123,8:-126,9:-129,10:-132,11:-133,12:-136},SNRF=sf=>-5-2.5*(sf-6);
+const toa=(sf,pl)=>{const ts=Math.pow(2,sf)/125e3,de=sf>=11?1:0,n=8+Math.max(Math.ceil((8*pl-4*sf+28+16)/(4*(sf-2*de)))*5,0);return (12.25+n)*ts*1000};
+const lq=d=>{if(d.link!='lora')return d.rssi>-67?'g':d.rssi>-80?'f':'w';const m=d.snr-SNRF(+S.set.sf);return m>10?'g':m>4?'f':'w'};
+function lbCalc(){const L=S.lb,sf=+S.set.sf,fr=+S.set.freq,sens=SENS[sf],bud=L.txp+L.gt+L.gr-sens,fs=20*Math.log10(fr)-27.55,d=Math.pow(10,(bud-L.fm-fs)/(10*Math.max(L.n,1.5))),ta=toa(sf,L.pl);save();
+ const el=$('#lbo');if(el)el.innerHTML=[['Sensitivity',sens+' dBm'],['Link budget',bud.toFixed(0)+' dB'],['Estimated range',(d/1000).toFixed(d<1e4?1:0)+' km'],['Time on air',ta.toFixed(0)+' ms'],['Max msgs/hour @1% duty',Math.floor(36000/ta)+'']].map(x=>`<div class="card kpi" style="padding:14px"><span>${t(x[0])}</span><b style="font-size:19px;color:var(--g5)">${x[1]}</b></div>`).join('')}
+function solarCalc(){const{v,ma,sun,days}=S.sc,e=v*ma/1000*24,pw=e/(Math.max(sun,.5)*.7)*1.2,wh=e*days/.8;save();$('#sco').innerHTML=[['Daily energy',e.toFixed(2)+' Wh'],['Panel (W)','≥ '+pw.toFixed(1)+' W'],['Battery',wh.toFixed(1)+' Wh ≈ '+(wh/Math.max(v,.1)).toFixed(2)+' Ah']].map(x=>`<div class="card kpi" style="padding:14px"><span>${t(x[0])}</span><b style="font-size:20px;color:var(--g5)">${x[1]}</b></div>`).join('')}
+function calMoist(){const f=cur();modal('Calibrate moisture',[{k:'dry',l:'Raw ADC in dry air / dry soil',t:'number',v:f.mcal.dry},{k:'wet',l:'Raw ADC in water / saturated soil',t:'number',v:f.mcal.wet}],o=>{if(+o.dry==+o.wet)return toast('Values must differ');f.mcal={dry:+o.dry,wet:+o.wet};toast('✓ '+t('Moisture')+' % = (dry − raw) / (dry − wet) × 100')})}
+function calPh(){modal('Calibrate pH',[{k:'v4',l:'Voltage in pH 4.01 buffer (V)',t:'number',v:3.05},{k:'v7',l:'Voltage in pH 6.86 buffer (V)',t:'number',v:2.5}],o=>{const a=+o.v4,b=+o.v7;if(a==b)return toast('Voltages must differ');const m=(4.01-6.86)/(a-b),f=cur();f.cal={m,c:6.86-m*b};toast('✓ pH = '+m.toFixed(3)+'·V + '+f.cal.c.toFixed(2))})}
+/* device registry (manual integration) */
+const ddefs=d=>[{k:'n',l:'Name',v:d.n},{k:'hw',l:'Hardware',o:[['ESP32','ESP32'],['ESP8266','ESP8266 / NodeMCU'],['Arduino+LoRa','Arduino + LoRa'],['LoRa Gateway','LoRa Gateway'],['Other','Other']],v:d.hw},{k:'link',l:'Link',o:[['wifi','Wi-Fi'],['lora','LoRa'],['wired','Wired']],v:d.link},{k:'addr',l:'Address (http URL or LoRa node ID)',v:d.addr},{k:'f',l:'Feed ID',v:d.f},{k:'sens',l:'Sensors (comma separated)',v:d.sens},{k:'panel',l:'Panel (W)',t:'number',v:d.panel},{k:'wh',l:'Battery (Wh)',t:'number',v:d.wh},{k:'ma',l:'Avg load (mA @3.7V)',t:'number',v:d.ma}];
+const fixD=(d,o)=>Object.assign(d,o,{panel:+o.panel||0,wh:+o.wh||0,ma:+o.ma||0});
+function addDev(){const d={id:Date.now(),n:'Node '+(S.dev.length+1),hw:'ESP32',link:'wifi',addr:'',f:cur().key,sens:'moisture,ph,ultrasonic_cm',panel:0,wh:0,ma:40,bat:100,rssi:-100,snr:0,seen:0};modal('Add device',ddefs(d),o=>S.dev.push(fixD(d,o)))}
+const editDev=i=>{const d=S.dev[i];modal('Edit',ddefs(d),o=>{fixD(d,o);delete d.demo})},delDev=i=>confirm('Delete '+S.dev[i].n+'?')&&(S.dev.splice(i,1),save(),render());
+async function testDev(i){const d=S.dev[i];if(!isHttp(d.addr))return toast(d.link=='lora'?'LoRa node: its data arrives through the gateway feed':'Add an http(s) address first');try{const j=await(await fetch(d.addr,{cache:'no-store'})).json();d.seen=Date.now();toast('✓ '+Object.keys(j.fields||j).slice(0,8).join(', '))}catch(e){toast('No response. Check the URL, CORS headers, and that an https page is not calling an http device')}}
+function devCode(i){const d=S.dev[i],k=d.f||'A',lo=d.link=='lora',F=S.set.freq,SF=S.set.sf;const SN=String.raw`// ---- sensors (ESP32, 12-bit ADC). Use ADC1 pins (32-39): ADC2 stops working while Wi-Fi is on.
+#define SOIL_PIN 34          // capacitive soil moisture v1.2/v2.0 (AOUT)
+#define PH_PIN   35          // pH board PO output: use a divider if it can exceed 3.3 V
+#define TRIG_PIN 26          // JSN-SR04T / HC-SR04 at the top of the perforated pipe
+#define ECHO_PIN 27          // 5 V echo -> divider (e.g. 1k/2k) before the ESP32 pin
+float readMoistureRaw(){ long s=0; for(int i=0;i<16;i++){ s+=analogRead(SOIL_PIN); delay(4);} return s/16.0; }  // app converts with your dry/wet calibration
+float readPhVolt(){ long s=0; for(int i=0;i<16;i++){ s+=analogReadMilliVolts(PH_PIN); delay(4);} return s/16.0/1000.0; }
+unsigned long readEchoUs(){ unsigned long a[5];
+  for(int i=0;i<5;i++){ digitalWrite(TRIG_PIN,LOW); delayMicroseconds(4); digitalWrite(TRIG_PIN,HIGH); delayMicroseconds(10); digitalWrite(TRIG_PIN,LOW);
+    a[i]=pulseIn(ECHO_PIN,HIGH,40000); delay(60); }
+  for(int i=0;i<5;i++) for(int j=i+1;j<5;j++) if(a[j]<a[i]){unsigned long x=a[i];a[i]=a[j];a[j]=x;}
+  return a[2]; }   // median of 5; app applies speed-of-sound temperature correction
+void sensorsBegin(){ pinMode(TRIG_PIN,OUTPUT); pinMode(ECHO_PIN,INPUT); analogSetAttenuation(ADC_11db); }`;
+ const c=d.hw=='LoRa Gateway'?String.raw`// LoRa gateway (ESP32 + SX1276/78): receives "A,moisture_raw,ph_v,echo_us" and serves JSON at /api
+#include <SPI.h>
+#include <LoRa.h>
+#include <WiFi.h>
+#include <WebServer.h>
+WebServer srv(80); String last="{}";
+void setup(){
+  WiFi.begin("SSID","PASS"); while(WiFi.status()!=WL_CONNECTED) delay(300);   // local Wi-Fi/LAN only; no Internet needed
+  LoRa.setPins(5,14,2);                       // NSS, RESET, DIO0 = placeholders, match your board
+  if(!LoRa.begin(${F}E6)) while(1);
+  LoRa.setSpreadingFactor(${SF}); LoRa.setSignalBandwidth(125E3); LoRa.setSyncWord(0x34); LoRa.enableCrc();
+  srv.on("/api",[](){ srv.sendHeader("Access-Control-Allow-Origin","*"); srv.send(200,"application/json",last); });
+  srv.begin();
+}
+void loop(){
+  srv.handleClient();
+  if(LoRa.parsePacket()){
+    String p=LoRa.readString(); int a=p.indexOf(','),b=p.indexOf(',',a+1),c=p.indexOf(',',b+1);
+    if(a<1||b<0||c<0) return;                 // drop malformed packets
+    last="{\""+p.substring(0,a)+"\":{\"moisture_raw\":"+p.substring(a+1,b)+",\"ph_v\":"+p.substring(b+1,c)+",\"echo_us\":"+p.substring(c+1)+",\"rssi\":"+LoRa.packetRssi()+",\"snr\":"+LoRa.packetSnr()+"}}";
+  }
+}`:lo?String.raw`// LoRa sensor node (ESP32 + SX1276/78): sends "${k},moisture_raw,ph_v,echo_us" every minute
+#include <SPI.h>
+#include <LoRa.h>
+${SN}
+void setup(){
+  sensorsBegin();
+  LoRa.setPins(5,14,2);                       // placeholders
+  if(!LoRa.begin(${F}E6)) while(1);
+  LoRa.setSpreadingFactor(${SF}); LoRa.setSignalBandwidth(125E3); LoRa.setSyncWord(0x34); LoRa.enableCrc(); LoRa.setTxPower(14);
+}
+void loop(){
+  String msg=String("${k},")+String(readMoistureRaw(),0)+","+String(readPhVolt(),3)+","+String(readEchoUs());
+  LoRa.beginPacket(); LoRa.print(msg); LoRa.endPacket();
+  LoRa.sleep(); esp_sleep_enable_timer_wakeup(60ULL*1000000ULL); esp_deep_sleep_start();   // solar/battery friendly
+}`:String.raw`// Wi-Fi node (ESP32): AgroSmart polls http://<this-ip>/api
+#include <WiFi.h>
+#include <WebServer.h>
+${SN}
+WebServer srv(80);
+void api(){
+  String j="{\"moisture_raw\":"+String(readMoistureRaw(),0)+",\"ph_v\":"+String(readPhVolt(),3)+",\"echo_us\":"+String(readEchoUs())+",\"rssi\":"+String(WiFi.RSSI())+"}";
+  srv.sendHeader("Access-Control-Allow-Origin","*"); srv.send(200,"application/json",j);
+}
+void setup(){ sensorsBegin(); WiFi.begin("SSID","PASS"); while(WiFi.status()!=WL_CONNECTED) delay(300); srv.on("/api",api); srv.begin(); }
+void loop(){ srv.handleClient(); }`;
+ const m=document.createElement('div');m.className='modal';m.innerHTML=`<div class="mbox" style="width:min(680px,94vw)"><h3>${d.n}</h3><small style="color:var(--mut)">Starting firmware, not yet tested on your hardware: check pins and wiring, install the “LoRa” library by Sandeep Mistry, then calibrate moisture and pH in Soil &amp; Water.</small><pre style="margin-top:10px;max-height:50vh">${esc(c)}</pre><div class="mact"><button class="btn soft" onclick="navigator.clipboard.writeText(this.closest('.mbox').querySelector('pre').textContent);toast('✓')">Copy</button><button class="btn" onclick="this.closest('.modal').remove()">OK</button></div></div>`;document.body.append(m)}
+/* cameras */
+const camMedia=c=>!c.url?`<span>${t('Offline')}</span>`:c.ty=='embed'?`<iframe src="${c.url}" allowfullscreen></iframe>`:`<img src="${c.url}" ${c.ty=='snap'?`data-snap="${c.url}"`:''} onload="camOk(this)" onerror="camErr(this)" alt="${c.n}">`;
+const camSt=(e,on)=>{const c=e.closest&&e.closest('.card');const x=c&&c.querySelector('.camst');if(x)x.innerHTML=on?`<b style="color:#1f9d5a">● ${t('Online')}</b> · ${new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit',second:'2-digit'})}`:`<b style="color:#ee6a52">● ${t('Offline')}</b>`};
+const camOk=e=>camSt(e,1);
+const camErr=e=>{camSt(e,0);e.replaceWith(Object.assign(document.createElement('span'),{textContent:t('Offline')}))};
+const camRef=i=>{const c=S.cam[i],u=c.url+(c.url.includes('?')?'&':'?')+'t='+Date.now();$('#cam'+i).innerHTML=camMedia(Object.assign({},c,{url:c.url?u:''}))};
+const cdefs=c=>[{k:'n',l:'Name',v:c.n},{k:'f',l:'Field',o:S.fields.map(x=>[x.key,x.name]),v:c.f},{k:'ty',l:'Stream type',o:[['mjpeg','MJPEG stream'],['snap','Snapshot (auto-refresh 5 s)'],['embed','Web page / player']],v:c.ty},{k:'url',l:'Stream URL',v:c.url}];
+const addCam=()=>{const c={id:Date.now(),n:'Camera '+(S.cam.length+1),f:cur().key,ty:'mjpeg',url:''};modal('Add camera',cdefs(c),o=>S.cam.push(Object.assign(c,o)))},editCam=i=>modal('Edit',cdefs(S.cam[i]),o=>Object.assign(S.cam[i],o));
+const camCard=(c,i)=>`<div class="card"><h3><span class="t">${ic('camera',18)} ${c.n}</span><span class="lnk">${(S.fields.find(f=>f.key==c.f)||{name:'—'}).name}</span></h3><div class="cam" id="cam${i}">${camMedia(c)}</div><div class="camst" style="margin-top:8px">${c.ty=='embed'&&c.url?t('Web player'):c.url?'…':''}</div><div class="acts" style="margin-top:8px"><button class="btn sm soft" onclick="camRef(${i})">${ic('refresh',14)} ${t('Refresh')}</button><button class="btn sm soft" onclick="$('#cam${i}').requestFullscreen()">${ic('target',14)}</button><button class="btn sm soft" onclick="editCam(${i})">${ic('edit',14)}</button><button class="btn sm soft" onclick="S.cam.splice(${i},1);save();render()">${ic('trash',14)}</button></div></div>`;
+setInterval(()=>{if(S.view=='cam')$$('img[data-snap]').forEach(im=>{const b=im.dataset.snap;im.src=b+(b.includes('?')?'&':'?')+'t='+Date.now()})},5000);
+Object.assign(V,{
+ug(){const f=cur(),p=f.pipe,ni=(k,l)=>`<div><label>${t(l)}</label><input type="number" value="${p[k]}" onchange="cur().pipe.${k}=+this.value;save();upd()"></div>`;return head('Soil & Water',t('Underground water level'))+tabs()+
+ `<div class="grid g11"><div class="card" style="text-align:center"><h3><span class="t">${ic('layers',18)} ${t('Underground water level')}</span></h3><div data-h="ug"></div><div style="text-align:start;margin-top:8px"><div class="row"><span>${t('Water depth')}</span><b data-b="wd"></b></div><div class="row"><span>${t('Ultrasonic distance')}</span><b data-b="us"></b></div><div class="row"><span>${t('Water reaches hole')}</span><b data-b="hole"></b></div><div class="row"><span>${t('Submerged holes')}</span><b data-b="sub"></b></div><div class="row"><span>${t('Trend')}</span><b data-b="wrate"></b></div><div class="row"><span>${t('Data source')}</span><b data-b="srcl"></b></div></div><small style="display:block;text-align:start;color:var(--mut);margin-top:8px;line-height:1.6">${t('Depth = ultrasonic distance − sensor height above ground. Raw echo time is converted with the speed of sound at the current air temperature (331.3 + 0.606·T m/s), then a median-of-5 filter removes spikes.')}</small></div>
+ <div class="grid"><div class="card"><h3><span class="t">${ic('drop',18)} ${t('Water column (cm)')}</span></h3><div data-h="wc"></div></div>
+ <div class="card"><h3><span class="t">${ic('leaf',18)} ${t('Soil pH')}</span><span data-h="phs"></span></h3><div style="display:flex;align-items:baseline;gap:10px"><b style="font-size:34px" data-b="phv"></b><small style="color:var(--mut)">${t('Ideal range')}: ${phR(f)[0]}–${phR(f)[1]}</small></div><div class="bar ph" style="margin:10px 0"><i data-w="ph"></i></div><div data-h="phc"></div><div class="grid g3" style="margin-top:10px;gap:8px"><button class="btn soft" onclick="calPh()">${ic('sliders',16)} ${t('Calibrate pH')}</button><button class="btn soft" onclick="calMoist()">${ic('drop',16)} ${t('Calibrate moisture')}</button></div><small style="display:block;color:var(--mut);margin-top:8px;line-height:1.6">${t('pH from probe voltage uses your 2-point calibration and is corrected for soil temperature (Nernst slope).')}</small></div></div></div>
+ <div class="card" style="margin-top:18px"><h3><span class="t">${ic('cpu',18)} ${t('Sensors')}</span></h3><div class="grid g3">${ni('len','Pipe length (cm)')}${ni('gap','Hole spacing (cm)')}${ni('off','Sensor height (cm)')}</div></div>`},
+net(){const s=S.set,sc=S.sc,n=(k,l)=>`<div><label>${t(l)}</label><input type="number" step="any" value="${sc[k]}" oninput="S.sc.${k}=+this.value;solarCalc()"></div>`;return head('Network & Power',t('LoRa Network'))+
+ `<div class="grid g2"><div class="card"><h3><span class="t">${ic('cpu',18)} ${t('Connected devices')}</span><button class="btn sm" onclick="addDev()">${ic('plus',14)} ${t('Add device')}</button></h3><div data-h="devs"></div></div>
+ <div class="card"><h3><span class="t">${ic('radio',18)} ${t('LoRa Network')}</span></h3><div class="arch"><span class="n">${t('Sensors')}</span><span class="a">→</span><span class="n">ESP32 + LoRa</span><span class="a">⇢</span><span class="n">${t('Gateway')}</span><span class="a">→</span><span class="n">Internet / LAN</span><span class="a">→</span><span class="n">AgroSmart</span></div>
+ <label>Frequency (MHz)</label><select onchange="inp('freq',this);render()">${['433','868','915'].map(x=>`<option ${x==s.freq?'selected':''}>${x}</option>`).join('')}</select><label>Spreading factor</label><select onchange="inp('sf',this);render()">${[7,8,9,10,11,12].map(x=>`<option ${x==s.sf?'selected':''}>${x}</option>`).join('')}</select>
+ <div class="row"><span>Wi-Fi → LoRa failover</span><div class="toggle ${s.fo?'on':''}" onclick="setS('fo',${!s.fo})"></div></div><small style="color:var(--mut);line-height:1.7">${t('Check the LoRa band allowed by PTA in Pakistan before buying modules. Nodes keep unsent readings in memory until the gateway is reachable.')} ${t('With failover on, if the main Wi-Fi/Internet feed fails the app keeps running from the LoRa gateway on your local network.')}</small></div></div>
+ <div class="card" style="margin-top:18px"><h3><span class="t">${ic('radio',18)} ${t('Link budget calculator')}</span><small style="color:var(--mut)">${s.freq} MHz · SF${s.sf} · 125 kHz</small></h3><div class="grid g4">${[['txp','TX power (dBm)'],['gt','TX antenna gain (dBi)'],['gr','RX antenna gain (dBi)'],['n','Path-loss exponent'],['pl','Payload (bytes)'],['fm','Fade margin (dB)']].map(([k,l])=>`<div><label>${t(l)}</label><input type="number" step="any" value="${S.lb[k]}" oninput="S.lb.${k}=+this.value;lbCalc()"></div>`).join('')}</div><div class="grid g6" style="margin-top:14px" id="lbo"></div><small style="color:var(--mut);line-height:1.7">${t('Path-loss exponent: 2.0 open line-of-sight, 2.7–3.5 crops, trees and villages. Range is an estimate; confirm with a walk test using the RSSI/SNR shown above. Higher SF = longer range but longer airtime and more battery use.')}</small></div>
+ <div class="grid g3" style="margin-top:18px"><div class="card"><h3><span class="t">${ic('sun',18)} ${t('Solar Power')}</span></h3><div data-h="sol"></div></div>
+ <div class="card"><h3><span class="t">${ic('sun',18)} ${t('Solar sizing calculator')}</span></h3><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(130px,1fr))">${n('v','Battery voltage (V)')}${n('ma','Avg node current (mA)')}${n('sun','Peak sun hours')}${n('days','Backup (days)')}</div><button class="btn soft sm" style="margin-top:10px" onclick="const w=wx(cur());if(!w)return toast('Weather not loaded yet');S.sc.sun=+w.sun.toFixed(1);render();toast('✓ '+S.sc.sun+' h')">${ic('sun',14)} ${t('Use local sun hours')}</button><div class="grid g3" style="margin-top:14px" id="sco"></div><small style="color:var(--mut)">70% system efficiency, +20% margin, 80% usable battery. Replace the average current with your measured value.</small></div></div>`},
+cam(){return head('Cameras',t('Cameras'))+`<div class="card" style="margin-bottom:18px"><h3><span class="t">${ic('camera',18)} ${t('Cameras')}</span><button class="btn sm" onclick="addCam()">${ic('plus',14)} ${t('Add camera')}</button></h3><small style="color:var(--mut);line-height:1.7">Browsers cannot play RTSP directly. Convert the CCTV/NVR stream to MJPEG, a snapshot URL or a web player (for example with go2rtc or MediaMTX), then paste that URL. If this page is opened over https, the stream must also be https.</small></div><div class="grid g3">${S.cam.map(camCard).join('')||`<div class="card"><small>${t('No cameras yet')}</small></div>`}</div>`}});
+/* ---------- v4: finance management (Analytics) ---------- */
+function finDef(){return{tab:'biz',grow:10,price:13500,instFee:0,instCost:0,warr:0,comm:0,units:5,cash0:0,tx:[],budget:{},
+ bom:[['ESP32 + controller electronics',1,2000],['Sensor + connectors',1,1500],['Driver + protection',1,1000],['Low-voltage pump / valve demo',1,1800],['Power supply + wiring',1,1200],['Enclosure + assembly',1,1500],['Packaging / transport allowance',1,500],['LoRa module (add-on)',0,2500],['pH sensor + board (add-on)',0,3500],['Ultrasonic sensor + pipe (add-on)',0,1800],['Solar panel + battery (add-on)',0,4500],['IP camera link (add-on)',0,6000]].map(([n,q,p])=>({n,q,p})),
+ fixed:[['Workspace / tools',5000],['Marketing & demos',5000],['Software / SIM / cloud',2000],['Travel & field testing',5000],['Support & calibration',3000]].map(([n,a])=>({n,a})),
+ farm:{water:300000,wsave:20,kw:1.5,hrs:4,esave:25,tar:50,lab:6,wage:1500,rev:400000,up:5,seas:2,upkeep:2000,life:5}}}
+S.fin=Object.assign(finDef(),S.fin);S.fin.farm=Object.assign(finDef().farm,S.fin.farm);
+`Finance|مالی انتظام|আর্থিক ব্যবস্থাপনা|مالي مدیریت|مالی انتظام|مالي انتظام
+Unit economics|فی یونٹ معاشیات|প্রতি ইউনিটের হিসাব|د یونټ اقتصاد|فی یونٹ حساب|في يونٽ حساب
+Ledger & budget|کھاتہ اور بجٹ|খাতা ও বাজেট|حساب او بودیجه|کھاتہ تے بجٹ|کاتو ۽ بجيٽ
+Farmer ROI|کسان کا منافع (ROI)|কৃষকের মুনাফা (ROI)|د بزګر ګټه (ROI)|کسان دا منافع (ROI)|ڪسان جو منافعو (ROI)
+Income|آمدنی|আয়|عاید|آمدن|آمدني
+Expense|اخراجات|ব্যয়|لګښت|خرچے|خرچ
+Cash balance|نقد بیلنس|নগদ ব্যালেন্স|نغدي بیلانس|نقد بیلنس|نقد بيلنس
+Payback (months)|رقم کی واپسی (مہینے)|মূলধন ফেরত (মাস)|د پانګې بیرته راتګ (میاشتې)|رقم دی واپسی (مہینے)|رقم جي واپسي (مهينا)
+Add entry|اندراج شامل کریں|এন্ট্রি যোগ করুন|ثبت اضافه کړئ|اندراج شامل کرو|داخلا شامل ڪريو
+Category|زمرہ|বিভাগ|کټګوري|زمرہ|زمرو
+Amount (PKR)|رقم (PKR)|পরিমাণ (PKR)|مقدار (PKR)|رقم (PKR)|رقم (PKR)
+Date|تاریخ|তারিখ|نیټه|تاریخ|تاريخ
+Budget|بجٹ|বাজেট|بودیجه|بجٹ|بجيٽ
+Actual|اصل|প্রকৃত|اصلي|اصل|اصل
+Net|خالص|নিট|خالص|خالص|خالص`.split('\n').forEach(r=>{const[e,u,b,p,a,d]=r.split('|');UR[e]=u;TR.bn[e]=b;TR.ps[e]=p;TR.pa[e]=a;TR.sd[e]=d});
+`Here is what is happening on your land right now||আপনার জমিতে এখন যা ঘটছে|||
+Live Sensor Trends||সেন্সরের লাইভ প্রবণতা|||
+Temp||তাপমাত্রা|||
+optimal zone||সর্বোত্তম সীমা|||
+Pump ON below||পাম্প চালু হবে এর নিচে|||
+Pump OFF above||পাম্প বন্ধ হবে এর উপরে|||
+Mode||মোড|||
+Automatic||স্বয়ংক্রিয়|||
+Rain chance||বৃষ্টির সম্ভাবনা|||
+Wind||বাতাসের গতি|||
+Water saved||সাশ্রয়কৃত পানি|||
+Log reading||রিডিং লিখুন|||
+Demo mode||ডেমো মোড|||
+Live feed||লাইভ ফিড|||
+Feed error||ফিডে ত্রুটি|||
+Run time||চলার সময়|||
+Water used||ব্যবহৃত পানি|||
+Smart Schedule||স্মার্ট সময়সূচি|||
+Add schedule||সময়সূচি যোগ করুন|||
+Refill||ট্যাংক ভরুন|||
+full||ভর্তি|||
+Weekly Water Usage vs Saved (L)||সাপ্তাহিক পানি ব্যবহার ও সাশ্রয় (লিটার)|||
+Soil Moisture – 24h||মাটির আর্দ্রতা – ২৪ ঘণ্টা|||
+Break-even Calculator||ব্রেক-ইভেন ক্যালকুলেটর|||
+Selling price||বিক্রয়মূল্য|||
+Variable cost||পরিবর্তনশীল খরচ|||
+Fixed costs||স্থির খরচ|||
+Contribution/unit||প্রতি ইউনিট অবদান|||
+Break-even units||ব্রেক-ইভেন ইউনিট|||
+Margin||মার্জিন|||
+Break-even revenue||ব্রেক-ইভেন আয়|||
+Field Details||জমির বিবরণ|||
+Edit||সম্পাদনা|||
+Delete||মুছুন|||
+Location||অবস্থান|||
+Apply||প্রয়োগ করুন|||
+Map||মানচিত্র|||
+Satellite||স্যাটেলাইট|||
+Open in Google Maps||গুগল ম্যাপে খুলুন|||
+Search place, paste Google Maps link, or lat,lng||জায়গা খুঁজুন, গুগল ম্যাপ লিংক বা lat,lng দিন|||
+Name||নাম|||
+Icon||আইকন|||
+Area (ha)||আয়তন (হেক্টর)|||
+Zones||অংশ|||
+Feed ID||ফিড আইডি|||
+Type||ধরন|||
+Soil||মাটি|||
+Weather||আবহাওয়া|||
+Nutrient||পুষ্টি উপাদান|||
+Zone||অংশ|||
+Time||সময়|||
+Duration (min)||সময়কাল (মিনিট)|||
+Field||জমি|||
+Note||নোট|||
+Temperature||তাপমাত্রা|||
+Tasks||কাজ|||
+Add task||কাজ যোগ করুন|||
+Task||কাজ|||
+Manual Readings||হাতে লেখা রিডিং|||
+Export CSV||CSV এক্সপোর্ট|||
+Clear||মুছে ফেলুন|||
+Dark mode||ডার্ক মোড|||
+Farmer name||কৃষকের নাম|||
+Farm name||খামারের নাম|||
+Temperature unit||তাপমাত্রার একক|||
+Notifications||নোটিফিকেশন|||
+Alert thresholds||সতর্কতার সীমা|||
+Dry alert level (%)||শুষ্কতার সতর্কতা (%)|||
+High temperature (°C)||উচ্চ তাপমাত্রা (°C)|||
+Low battery (%)||কম ব্যাটারি (%)|||
+Max pump run (s)||পাম্পের সর্বোচ্চ সময় (সেকেন্ড)|||
+Tank capacity (L)||ট্যাংকের ধারণক্ষমতা (লিটার)|||
+Real Data Feed||আসল ডেটা ফিড|||
+Data URL (JSON)||ডেটা URL (JSON)|||
+Command URL (optional)||কমান্ড URL (ঐচ্ছিক)|||
+Backup||ব্যাকআপ|||
+Export backup||ব্যাকআপ এক্সপোর্ট|||
+Import backup||ব্যাকআপ ইমপোর্ট|||
+Reset all||সব রিসেট করুন|||
+Profile & Display||প্রোফাইল ও ডিসপ্লে|||
+Safety & Tank||নিরাপত্তা ও ট্যাংক|||
+Sensor offline||সেন্সর অফলাইন|||
+Water saved total||মোট সাশ্রয়কৃত পানি|||
+Pump run total||পাম্পের মোট সময়|||
+Estimated cost saved||আনুমানিক খরচ সাশ্রয়|||
+Active alerts||সক্রিয় সতর্কতা|||
+Details||বিস্তারিত|||
+Pump||পাম্প|||
+pump started||পাম্প চালু হয়েছে|||
+pump stopped||পাম্প বন্ধ হয়েছে|||
+Today||আজ|||
+Used||ব্যবহৃত|||
+Saved||সাশ্রয়|||
+No entries yet||এখনও কোনো তথ্য নেই|||
+Sensor Network||সেন্সর নেটওয়ার্ক|||
+Currently||বর্তমানে|||
+Max||সর্বোচ্চ|||
+Zone map||অংশের মানচিত্র|||
+Set location||অবস্থান ঠিক করুন|||
+Use GPS||জিপিএস ব্যবহার করুন|||
+Updating weather from this location||এই অবস্থানের আবহাওয়া আনা হচ্ছে|||
+Feed||ফিড|||
+Sample payload||নমুনা ডেটা|||
+Dry field||শুষ্ক জমি|||
+Sensors online||অনলাইন সেন্সর|||
+Cost per 1000 L (PKR)||প্রতি ১০০০ লিটারে খরচ (PKR)|||
+Farm health|فارم کی صحت|খামারের স্বাস্থ্য|د فارم روغتیا|فارم دی صحت|فارم جي صحت
+Smart insights|اسمارٹ مشورے|স্মার্ট পরামর্শ|هوښیار مشورې|سمارٹ مشورے|سمارٽ مشورا
+Crop|فصل|ফসল|فصل|فصل|فصل
+Data source|ڈیٹا کا ذریعہ|ডেটার উৎস|د معلوماتو سرچینه|ڈیٹا دا ذریعہ|ڊيٽا جو ذريعو
+Last update|آخری اپ ڈیٹ|সর্বশেষ আপডেট|وروستی تازه|آخری اپ ڈیٹ|آخري تازگي
+Sensor fault|سینسر میں خرابی|সেন্সরে ত্রুটি|د سینسر خرابي|سینسر وچ خرابی|سينسر ۾ خرابي
+Rain expected — irrigation paused|بارش متوقع — آبپاشی روک دی گئی|বৃষ্টির সম্ভাবনা — সেচ স্থগিত|باران تمه کیږي — اوبول ودرول شول|مینہ دی امید — آبپاشی روک دتی|مينهن متوقع — آبپاشي روڪي وئي
+Target moisture reached|مطلوبہ نمی پوری ہو گئی|কাঙ্ক্ষিত আর্দ্রতা পৌঁছেছে|مطلوب لندوالی ورسید|لوڑیندی نمی پوری ہو گئی|گهربل نمي پوري ٿي
+Rain tomorrow|کل بارش|আগামীকাল বৃষ্টি|سبا باران|کل مینہ|سڀاڻي مينهن
+Evapotranspiration (ET₀)|بخارات کا اخراج (ET₀)|বাষ্পীভবন-প্রস্বেদন (ET₀)|تبخیر (ET₀)|بخارات (ET₀)|بخارات (ET₀)
+Crop water need today|آج فصل کو پانی کی ضرورت|আজ ফসলের পানির চাহিদা|نن د فصل اوبو اړتیا|اج فصل نوں پانی دی لوڑ|اڄ فصل کي پاڻي جي ضرورت
+for|برائے|জন্য|لپاره|لئی|لاءِ
+Low battery|کم بیٹری|কম ব্যাটারি|کمه بیټرۍ|گھٹ بیٹری|گهٽ بيٽري
+Solar battery low|شمسی بیٹری کم ہے|সোলার ব্যাটারি কম|شمسي بیټرۍ کمه ده|شمسی بیٹری گھٹ اے|شمسي بيٽري گهٽ آهي
+All good — no action needed|سب ٹھیک ہے — کسی کارروائی کی ضرورت نہیں|সব ঠিক আছে — কিছু করতে হবে না|ټول سم دي — هیڅ کار ته اړتیا نشته|سب ٹھیک اے — کجھ کرن دی لوڑ نئیں|سڀ ٺيڪ آهي — ڪجهه ڪرڻ جي ضرورت ناهي
+Conditions are good. Keep monitoring.|حالات اچھے ہیں۔ نگرانی جاری رکھیں۔|অবস্থা ভালো। পর্যবেক্ষণ চালিয়ে যান।|حالات ښه دي. څارنه جاري وساتئ.|حالات چنگے نیں۔ نگرانی جاری رکھو۔|حالتون سٺيون آهن. نگراني جاري رکو.
+Some readings need attention.|کچھ ریڈنگز پر توجہ دیں۔|কিছু রিডিংয়ে নজর দিন।|ځینو لوستنو ته پاملرنه وکړئ.|کجھ ریڈنگاں ول دھیان دیو۔|ڪجهه ريڊنگن تي ڌيان ڏيو.
+Action needed — see the insights.|کارروائی ضروری ہے — مشورے دیکھیں۔|পদক্ষেপ দরকার — পরামর্শ দেখুন।|اقدام ته اړتیا ده — مشورې وګورئ.|کارروائی ضروری اے — مشورے ویکھو۔|قدم کڻڻ ضروري آهي — مشورا ڏسو.
+Soil is below the ON threshold|مٹی کی نمی آن حد سے کم ہے|মাটির আর্দ্রতা চালুর সীমার নিচে|||
+Auto mode will irrigate.|خودکار موڈ آبپاشی کرے گا۔|স্বয়ংক্রিয় মোড সেচ দেবে।|||
+Manual mode: start the pump.|دستی موڈ: پمپ چلائیں۔|ম্যানুয়াল মোড: পাম্প চালু করুন।|||
+Pump will still start if moisture falls below|اگر نمی اس سے کم ہو تو پمپ پھر بھی چلے گا|আর্দ্রতা এর নিচে নামলে পাম্প তবুও চালু হবে|||
+Soil is very wet — check drainage and skip irrigation.|مٹی بہت گیلی ہے — نکاسی چیک کریں اور آبپاشی نہ کریں۔|মাটি খুব ভেজা — নিষ্কাশন দেখুন, সেচ দেবেন না।|||
+consider a lighter irrigation today.|آج ہلکی آبپاشی کریں۔|আজ হালকা সেচ দিন।|||
+is acidic for this crop. Confirm with a lab soil test before applying agricultural lime.|اس فصل کے لیے تیزابی ہے۔ زرعی چونا ڈالنے سے پہلے لیبارٹری میں مٹی ٹیسٹ کروائیں۔|এই ফসলের জন্য অম্লীয়। কৃষি চুন দেওয়ার আগে ল্যাবে মাটি পরীক্ষা করুন।|||
+is alkaline. Confirm with a lab soil test; gypsum and organic matter are common remedies.|اساسی ہے۔ لیبارٹری ٹیسٹ سے تصدیق کریں؛ جپسم اور نامیاتی کھاد عام حل ہیں۔|ক্ষারীয়। ল্যাবে মাটি পরীক্ষা করুন; জিপসাম ও জৈব সার সাধারণ সমাধান।|||
+no valid data for 5 min — auto-irrigation is stopped for safety. Check power, wiring and the link.|5 منٹ سے درست ڈیٹا نہیں — حفاظت کے لیے خودکار آبپاشی بند ہے۔ بجلی، وائرنگ اور رابطہ چیک کریں۔|৫ মিনিট ধরে সঠিক ডেটা নেই — নিরাপত্তার জন্য স্বয়ংক্রিয় সেচ বন্ধ। বিদ্যুৎ, তার ও সংযোগ দেখুন।|||
+Crop presets are starting values; tune thresholds to your soil after calibration.|فصل کی ترتیبات ابتدائی ہیں؛ کیلیبریشن کے بعد اپنی مٹی کے مطابق حدیں بدلیں۔|ফসলের প্রিসেট শুরুর মান; ক্যালিব্রেশনের পর নিজের মাটি অনুযায়ী সীমা ঠিক করুন।|||
+Tomato|ٹماٹر|টমেটো|رومي بانجان|ٹماٹر|ٽماٽو
+Wheat|گندم|গম|غنم|کنک|ڪڻڪ
+Rice|چاول|ধান|وریجې|چول|چانور
+Cotton|کپاس|তুলা|پنبه|کپاہ|ڪپهه
+Sugarcane|گنا|আখ|ګنی|کماد|ڪمند
+Maize|مکئی|ভুট্টা|جوار|مکئی|مڪئي
+Potato|آلو|আলু|کچالو|آلو|بٽاٽو
+Vegetables|سبزیاں|সবজি|سبزیجات|سبزیاں|ڀاڄيون
+Monitor|نگرانی|পর্যবেক্ষণ|څارنه|نگرانی|نگراني
+Control|کنٹرول|নিয়ন্ত্রণ|کنټرول|کنٹرول|ڪنٽرول
+Business|کاروبار|ব্যবসা|سوداګري|کاروبار|ڪاروبار
+System|سسٹم|সিস্টেম|سیسټم|سسٹم|سسٽم
+Good|اچھا|ভালো|ښه|چنگا|سٺو
+Fair|درمیانہ|মাঝারি|منځنی|درمیانہ|وچولو
+Weak|کمزور|দুর্বল|کمزوری|کمزور|ڪمزور
+Gateway|گیٹ وے|গেটওয়ে|ګېټوې|گیٹ وے|گيٽ وي
+Water level|پانی کی سطح|পানির স্তর|د اوبو کچه|پانی دی سطح|پاڻي جي سطح
+Submerged holes|ڈوبے ہوئے سوراخ|পানিতে ডোবা ছিদ্র|ډوب سوري|ڈُبے سوراخ|ٻڏل سوراخ
+Trend|رجحان|প্রবণতা|رجحان|رجحان|رجحان
+Calibrate moisture|نمی کیلیبریٹ کریں|আর্দ্রতা ক্যালিব্রেট করুন|لندوالی کیلیبریټ کړئ|نمی کیلیبریٹ کرو|نمي ڪيليبريٽ ڪريو
+Link budget calculator|لنک بجٹ کیلکولیٹر|লিংক বাজেট ক্যালকুলেটর|د لینک بودیجې کیلکولیټر|لنک بجٹ کیلکولیٹر|لنڪ بجيٽ ڪيلڪيوليٽر
+Sensitivity|حساسیت|সংবেদনশীলতা|حساسیت|حساسیت|حساسيت
+Link budget|لنک بجٹ|লিংক বাজেট|د لینک بودیجه|لنک بجٹ|لنڪ بجيٽ
+Estimated range|متوقع فاصلہ|আনুমানিক দূরত্ব|اټکلي واټن|اندازاً فاصلہ|اندازي فاصلو
+Time on air|نشریاتی وقت|এয়ারটাইম|د خپرونې وخت|ہوا وچ وقت|هوا ۾ وقت
+Max msgs/hour @1% duty|زیادہ سے زیادہ پیغامات/گھنٹہ (1٪ ڈیوٹی)|ঘণ্টায় সর্বোচ্চ বার্তা (১% ডিউটি)|اعظمي پیغامونه/ساعت (1٪)|ودھ توں ودھ سنیہے/گھنٹہ (1٪)|وڌ ۾ وڌ پيغام/ڪلاڪ (1٪)
+TX power (dBm)|ٹرانسمٹ پاور (dBm)|প্রেরণ শক্তি (dBm)|د لېږد ځواک (dBm)|ٹرانسمٹ پاور (dBm)|ٽرانسمٽ پاور (dBm)
+TX antenna gain (dBi)|ٹرانسمٹ اینٹینا گین (dBi)|প্রেরক অ্যান্টেনা গেইন (dBi)|||
+RX antenna gain (dBi)|ریسیو اینٹینا گین (dBi)|গ্রাহক অ্যান্টেনা গেইন (dBi)|||
+Path-loss exponent|پاتھ لاس ایکسپوننٹ|পাথ-লস সূচক|||
+Payload (bytes)|پے لوڈ (بائٹس)|পেলোড (বাইট)|||
+Fade margin (dB)|فیڈ مارجن (dB)|ফেড মার্জিন (dB)|||
+Use local sun hours|مقامی دھوپ کے گھنٹے استعمال کریں|স্থানীয় রোদের ঘণ্টা ব্যবহার করুন|ځایي لمر ساعتونه وکاروئ|مقامی دھپ دے گھنٹے ورتو|مقامي اُس جا ڪلاڪ استعمال ڪريو
+Finance|مالی انتظام|আর্থিক ব্যবস্থাপনা|مالي مدیریت|مالی انتظام|مالي انتظام
+Add item|آئٹم شامل کریں|আইটেম যোগ করুন|توکی اضافه کړئ|آئٹم شامل کرو|شيءِ شامل ڪريو
+Monthly result|ماہانہ نتیجہ|মাসিক ফলাফল|میاشتنۍ پایله|مہینے دا نتیجہ|مهيني جو نتيجو
+Cash flow projection (12 mo)|نقد بہاؤ کا تخمینہ (12 ماہ)|নগদ প্রবাহ পূর্বাভাস (১২ মাস)|د نغدو جریان اټکل (12 میاشتې)|نقد بہاؤ اندازہ (12 مہینے)|نقد وهڪري جو اندازو (12 مهينا)
+Monthly growth (%)|ماہانہ ترقی (%)|মাসিক প্রবৃদ্ধি (%)|میاشتنۍ وده (%)|مہینے دا ودھاؤ (%)|مهيني جو واڌارو (%)
+Break-even month|بریک ایون مہینہ|ব্রেক-ইভেন মাস|د تعادل میاشت|بریک ایون مہینہ|بريڪ ايون مهينو
+Funding needed|درکار سرمایہ|প্রয়োজনীয় তহবিল|اړین تمویل|لوڑیندا سرمایہ|گهربل سرمايو
+Cash after 12 months|12 ماہ بعد نقد|১২ মাস পরে নগদ|12 میاشتې وروسته نغدې|12 مہینیاں بعد نقد|12 مهينن کانپوءِ نقد
+Units in month 12|12ویں مہینے کے یونٹس|১২তম মাসে ইউনিট|په 12مه میاشت کې یونټونه|12ویں مہینے دے یونٹ|12هين مهيني ۾ يونٽ
+Runway|رن وے (مہینے)|রানওয়ে (মাস)|رن وې (میاشتې)|رن وے (مہینے)|رن وي (مهينا)
+Selling price||বিক্রয়মূল্য|||
+Installation fee charged|تنصیب فیس (وصول)|ইনস্টলেশন ফি (গ্রাহক থেকে)|||
+Installation cost to us|تنصیب کی لاگت (ہماری)|ইনস্টলেশন খরচ (আমাদের)|||
+Warranty allowance (% of price)|وارنٹی الاؤنس (قیمت کا %)|ওয়ারেন্টি খরচ (মূল্যের %)|||
+Dealer commission (% of price)|ڈیلر کمیشن (قیمت کا %)|ডিলার কমিশন (মূল্যের %)|||
+Planned units / month|منصوبہ بند یونٹس / ماہ|পরিকল্পিত ইউনিট / মাস|||
+Opening balance (PKR)|ابتدائی بیلنس (PKR)|শুরুর ব্যালেন্স (PKR)|||
+Water used / month (L)|ماہانہ پانی کا استعمال (لیٹر)|মাসিক পানি ব্যবহার (লিটার)|||
+Water saved (%)|پانی کی بچت (%)|পানি সাশ্রয় (%)|||
+Water cost per 1000 L (PKR)|فی 1000 لیٹر پانی کی لاگت (PKR)|প্রতি ১০০০ লিটার পানির খরচ (PKR)|||
+Pump power (kW)|پمپ کی طاقت (kW)|পাম্পের ক্ষমতা (kW)|||
+Pump hours / day|پمپ کے گھنٹے / دن|দিনে পাম্পের ঘণ্টা|||
+Pump energy saved (%)|پمپ کی بجلی کی بچت (%)|পাম্পের বিদ্যুৎ সাশ্রয় (%)|||
+Electricity tariff (PKR/kWh)|بجلی کا ٹیرف (PKR/kWh)|বিদ্যুতের দর (PKR/kWh)|||
+Labour days saved / month|ماہانہ بچائے گئے مزدوری کے دن|মাসে সাশ্রয়কৃত শ্রমদিবস|||
+Wage per day (PKR)|یومیہ اجرت (PKR)|দৈনিক মজুরি (PKR)|||
+Crop revenue / season (PKR)|فی سیزن فصل کی آمدنی (PKR)|প্রতি মৌসুমে ফসলের আয় (PKR)|||
+Yield gain (%)|پیداوار میں اضافہ (%)|ফলন বৃদ্ধি (%)|||
+Seasons / year|سیزن / سال|বছরে মৌসুম|||
+Upkeep / year (PKR)|سالانہ دیکھ بھال (PKR)|বার্ষিক রক্ষণাবেক্ষণ (PKR)|||
+System life (years)|سسٹم کی عمر (سال)|সিস্টেমের আয়ু (বছর)|||
+Net benefit / month|خالص ماہانہ فائدہ|মাসিক নিট লাভ|خالص میاشتنۍ ګټه|خالص مہینے دا فائدہ|خالص مهيني جو فائدو
+Net over system life|سسٹم کی عمر میں خالص فائدہ|সিস্টেমের আয়ুকালে নিট লাভ|||
+ROI|ROI|ROI|ROI|ROI|ROI
+Min pH|کم از کم pH|সর্বনিম্ন pH|لږ تر لږه pH|گھٹ توں گھٹ pH|گهٽ ۾ گهٽ pH
+Max pH|زیادہ سے زیادہ pH|সর্বোচ্চ pH|اعظمي pH|ودھ توں ودھ pH|وڌ ۾ وڌ pH
+Max water depth (cm)|پانی کی زیادہ سے زیادہ گہرائی (سینٹی میٹر)|পানির সর্বোচ্চ গভীরতা (সেমি)|||
+Pause irrigation if rain chance ≥ (%)|بارش کا امکان ≥ ہو تو آبپاشی روکیں (%)|বৃষ্টির সম্ভাবনা ≥ হলে সেচ বন্ধ (%)|||
+0 = never pause. The pump still starts if soil falls below the dry alert level.|0 = کبھی نہ روکیں۔ مٹی خشکی الرٹ سے نیچے جائے تو پمپ پھر بھی چلے گا۔|০ = কখনও বন্ধ নয়। মাটি শুষ্কতার সীমার নিচে গেলে পাম্প তবুও চালু হবে।|||
+You are offline — showing cached data. LoRa/LAN devices keep working.|آپ آف لائن ہیں — محفوظ ڈیٹا دکھایا جا رہا ہے۔ لورا/LAN آلات کام کرتے رہیں گے۔|আপনি অফলাইনে — সংরক্ষিত ডেটা দেখানো হচ্ছে। LoRa/LAN ডিভাইস চলতে থাকবে।|||
+LoRa fallback|لورا بیک اپ|LoRa ব্যাকআপ|د لورا بدیل|لورا بیک اپ|لورا بيڪ اپ
+Offline (cached)|آف لائن (محفوظ)|অফলাইন (সংরক্ষিত)|آف لاین (خوندي)|آف لائن (محفوظ)|آف لائن (محفوظ)
+Web player|ویب پلیئر|ওয়েব প্লেয়ার|ویب پلېیر|ویب پلیئر|ويب پليئر
+Raw ADC in dry air / dry soil|خشک ہوا / خشک مٹی میں ADC ویلیو|শুকনো বাতাস / শুকনো মাটিতে ADC মান|||
+Raw ADC in water / saturated soil|پانی / تر مٹی میں ADC ویلیو|পানি / ভেজা মাটিতে ADC মান|||
+Voltage in pH 4.01 buffer (V)|pH 4.01 بفر میں وولٹیج (V)|pH 4.01 বাফারে ভোল্টেজ (V)|||
+Voltage in pH 6.86 buffer (V)|pH 6.86 بفر میں وولٹیج (V)|pH 6.86 বাফারে ভোল্টেজ (V)|||
+Hardware|ہارڈویئر|হার্ডওয়্যার|هارډویر|ہارڈویئر|هارڊويئر
+Link|رابطہ|সংযোগ|اړیکه|رابطہ|رابطو
+Address (http URL or LoRa node ID)|پتہ (http URL یا لورا نوڈ آئی ڈی)|ঠিকানা (http URL বা LoRa নোড আইডি)|||
+Sensors (comma separated)|سینسرز (کوما سے الگ)|সেন্সর (কমা দিয়ে আলাদা)|||
+Battery (Wh)|بیٹری (Wh)|ব্যাটারি (Wh)|بیټرۍ (Wh)|بیٹری (Wh)|بيٽري (Wh)
+Avg load (mA @3.7V)|اوسط لوڈ (mA @3.7V)|গড় লোড (mA @3.7V)|||
+Qty|تعداد|পরিমাণ|شمېر|تعداد|تعداد
+PKR / unit|PKR / یونٹ|PKR / ইউনিট|||
+PKR / month|PKR / ماہ|PKR / মাস|||
+faded bars = demo sample data; real days are recorded automatically|ہلکے کالم = ڈیمو ڈیٹا؛ اصل دن خود بخود محفوظ ہوتے ہیں|হালকা কলাম = ডেমো ডেটা; আসল দিনগুলো স্বয়ংক্রিয়ভাবে রেকর্ড হয়|||
+Saved = used × saving% ÷ (100 − saving%), from Farmer ROI.|بچت = استعمال × بچت% ÷ (100 − بچت%)، کسان ROI سے۔|সাশ্রয় = ব্যবহার × সাশ্রয়% ÷ (১০০ − সাশ্রয়%), কৃষকের ROI থেকে।|||
+Depth = ultrasonic distance − sensor height above ground. Raw echo time is converted with the speed of sound at the current air temperature (331.3 + 0.606·T m/s), then a median-of-5 filter removes spikes.|گہرائی = الٹراسونک فاصلہ − زمین سے سینسر کی اونچائی۔ ایکو وقت کو موجودہ درجہ حرارت پر آواز کی رفتار (331.3 + 0.606·T m/s) سے بدلا جاتا ہے، پھر 5 ریڈنگز کا میڈین فلٹر غلط ریڈنگ ہٹاتا ہے۔|গভীরতা = আল্ট্রাসনিক দূরত্ব − মাটি থেকে সেন্সরের উচ্চতা। ইকো সময়কে বর্তমান তাপমাত্রায় শব্দের গতি (331.3 + 0.606·T m/s) দিয়ে দূরত্বে রূপান্তর করা হয়, তারপর ৫টি রিডিংয়ের মিডিয়ান ফিল্টার ভুল রিডিং বাদ দেয়।|||
+pH from probe voltage uses your 2-point calibration and is corrected for soil temperature (Nernst slope).|پروب وولٹیج سے pH آپ کی 2 پوائنٹ کیلیبریشن سے نکالا جاتا ہے اور درجہ حرارت کے مطابق درست کیا جاتا ہے (نرنسٹ ڈھلوان)۔|প্রোবের ভোল্টেজ থেকে pH আপনার ২-পয়েন্ট ক্যালিব্রেশন দিয়ে হিসাব হয় এবং তাপমাত্রা অনুযায়ী সংশোধিত হয় (নার্নস্ট ঢাল)।|||
+Check the LoRa band allowed by PTA in Pakistan before buying modules. Nodes keep unsent readings in memory until the gateway is reachable.|ماڈیول خریدنے سے پہلے پاکستان میں PTA کی اجازت یافتہ لورا فریکوئنسی چیک کریں۔ نوڈز نہ بھیجی گئی ریڈنگز گیٹ وے ملنے تک محفوظ رکھتے ہیں۔|মডিউল কেনার আগে পাকিস্তানে PTA অনুমোদিত LoRa ব্যান্ড যাচাই করুন। গেটওয়ে না পাওয়া পর্যন্ত নোড অপাঠানো রিডিং মেমরিতে রাখে।|||
+With failover on, if the main Wi-Fi/Internet feed fails the app keeps running from the LoRa gateway on your local network.|فیل اوور آن ہو تو وائی فائی/انٹرنیٹ فیڈ بند ہونے پر ایپ مقامی نیٹ ورک پر لورا گیٹ وے سے چلتی رہتی ہے۔|ফেইলওভার চালু থাকলে Wi-Fi/ইন্টারনেট ফিড বন্ধ হলেও অ্যাপটি স্থানীয় নেটওয়ার্কের LoRa গেটওয়ে থেকে চলতে থাকে।|||
+Path-loss exponent: 2.0 open line-of-sight, 2.7–3.5 crops, trees and villages. Range is an estimate; confirm with a walk test using the RSSI/SNR shown above. Higher SF = longer range but longer airtime and more battery use.|پاتھ لاس: کھلی جگہ 2.0، فصلیں، درخت اور گاؤں 2.7–3.5۔ فاصلہ تخمینہ ہے؛ اوپر دیے RSSI/SNR سے فیلڈ ٹیسٹ کریں۔ زیادہ SF = زیادہ فاصلہ مگر زیادہ وقت اور بیٹری۔|পাথ-লস: খোলা জায়গায় 2.0, ফসল, গাছ ও গ্রামে 2.7–3.5। দূরত্বটি আনুমানিক; উপরের RSSI/SNR দেখে হেঁটে পরীক্ষা করুন। বেশি SF = বেশি দূরত্ব, কিন্তু বেশি এয়ারটাইম ও ব্যাটারি খরচ।|||
+Starts from the ledger cash balance. Units grow by the monthly rate from the planned units; each month adds units × contribution − fixed costs. Funding needed = lowest cash point below zero.|کھاتے کے نقد بیلنس سے شروع۔ یونٹس ماہانہ شرح سے بڑھتے ہیں؛ ہر ماہ یونٹس × فی یونٹ منافع − مقررہ اخراجات۔ درکار سرمایہ = صفر سے نیچے سب سے کم نقد۔|খাতার নগদ ব্যালেন্স থেকে শুরু। ইউনিট মাসিক হারে বাড়ে; প্রতি মাসে ইউনিট × অবদান − স্থির খরচ যোগ হয়। প্রয়োজনীয় তহবিল = শূন্যের নিচে সর্বনিম্ন নগদ।|||`.split('\n').forEach(r=>{const[e,u,b,p,a,d]=r.split('|');if(u)UR[e]=u;[['bn',b],['ps',p],['pa',a],['sd',d]].forEach(([l,x])=>{if(x)TR[l][e]=x})});
+const FIN_IN=['Sales','Installation fees','Maintenance contract','Grant / prize','Founder capital','Customer advance'],FIN_OUT=['Components','Prototype & tools','Packaging & transport','Installation work','Warranty & repairs','Marketing','Travel & field testing','Software / SIM / cloud','Fees & tax','Other'];
+const PKR=n=>'PKR '+Math.round(n).toLocaleString('en-US'),NUM=v=>+v||0,today=()=>new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
+const sumTx=f=>S.fin.tx.filter(f).reduce((a,x)=>a+x.a,0),cashBal=()=>S.fin.cash0+sumTx(x=>x.ty=='in')-sumTx(x=>x.ty=='out');
+const fs=(k,v)=>{S.fin[k]=NUM(v);save();finRender()},fb=(i,k,v)=>{S.fin.bom[i][k]=NUM(v);save();finRender()},ff=(i,v)=>{S.fin.fixed[i].a=NUM(v);save();finRender()},fm=(k,v)=>{S.fin.farm[k]=NUM(v);save();finRender()},fbud=(c,v)=>{S.fin.budget[c]=NUM(v);save();finRender()},fdel=(k,i)=>{S.fin[k].splice(i,1);save();finRender()},ftab=k=>{S.fin.tab=k;save();finRender()};
+const txDel=id=>{S.fin.tx=S.fin.tx.filter(x=>x.id!=id);save();finRender()};
+function econ(p=S.fin.price){const b=S.fin,bom=b.bom.reduce((a,x)=>a+x.q*x.p,0),rev=p+b.instFee,vc=bom+b.instCost+(b.warr+b.comm)/100*p,cu=rev-vc,fx=b.fixed.reduce((a,x)=>a+x.a,0);return{bom,rev,vc,cu,fx,be:cu>0?Math.ceil(fx/cu):null,res:b.units*cu-fx,mg:rev?cu/rev*100:0}}
+const inN=(l,v,h)=>`<div><label>${t(l)}</label><input type="number" step="any" value="${v}" onchange="${h}"></div>`;
+const kp=(l,v,neg)=>`<div class="card kpi" style="padding:14px"><span>${t(l)}</span><b style="font-size:20px" class="${neg?'neg':''}">${v}</b></div>`;
+const addBom=()=>modal('Add item',[{k:'n',l:'Name'},{k:'q',l:'Qty',t:'number',v:1},{k:'p',l:'PKR / unit',t:'number',v:0}],o=>S.fin.bom.push({n:o.n||'Item',q:NUM(o.q),p:NUM(o.p)})),addFix=()=>modal('Add item',[{k:'n',l:'Name'},{k:'a',l:'PKR / month',t:'number',v:0}],o=>S.fin.fixed.push({n:o.n||'Cost',a:NUM(o.a)}));
+const addTx=()=>modal('Add entry',[{k:'c',l:'Category',o:FIN_IN.map(x=>[x,x+' (+)']).concat(FIN_OUT.map(x=>[x,x+' (−)'])),v:'Sales'},{k:'a',l:'Amount (PKR)',t:'number',v:''},{k:'d',l:'Date',t:'date',v:today()},{k:'n',l:'Note',v:''}],o=>{if(!(+o.a>0))return toast('Enter an amount above 0');S.fin.tx.push({id:Date.now(),d:o.d||today(),ty:FIN_IN.includes(o.c)?'in':'out',c:o.c,a:+o.a,n:o.n})});
+const txCsv=()=>dl('agrosmart-ledger.csv','date,type,category,amount_pkr,note\n'+S.fin.tx.map(x=>[x.d,x.ty,'"'+x.c+'"',x.a,'"'+(x.n||'')+'"'].join(',')).join('\n'),'text/csv');
+function finBars(){const m=[];const d=new Date();for(let i=5;i>=0;i--){const x=new Date(d.getFullYear(),d.getMonth()-i,1);m.push(x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0'))}const a=m.map(k=>sumTx(x=>x.ty=='in'&&x.d.startsWith(k))),b=m.map(k=>sumTx(x=>x.ty=='out'&&x.d.startsWith(k))),mx=Math.max(1,...a,...b)*1.15;
+ return `<svg viewBox="0 0 640 210" style="width:100%">${m.map((k,i)=>{const x=40+i*98,h1=a[i]/mx*160,h2=b[i]/mx*160;return `<rect x="${x}" y="${180-h1}" width="30" height="${h1}" rx="8" fill="#6fd09a"><title>${k} ${PKR(a[i])}</title></rect><rect x="${x+34}" y="${180-h2}" width="30" height="${h2}" rx="8" fill="#ff8f7a"><title>${k} ${PKR(b[i])}</title></rect><text x="${x+8}" y="200">${k.slice(2)}</text>`}).join('')}</svg>`}
+function proj(){const b=S.fin,e=econ(),g=b.grow/100;let cash=cashBal(),low=cash,beM=null,cpM=null;const R=[];
+ for(let m=1;m<=12;m++){const u=Math.round(b.units*Math.pow(1+g,m-1)),r=u*e.cu-e.fx;cash+=r;low=Math.min(low,cash);if(beM==null&&r>=0)beM=m;if(cpM==null&&cash>=0&&m>1&&R[R.length-1].c<0)cpM=m;R.push({m,u,r,c:cash})}return{R,low,beM,cpM}}
+function projSvg(R){const v=R.map(x=>x.c),mn=Math.min(0,...v),mx=Math.max(1,...v),Y=x=>170-(x-mn)/((mx-mn)||1)*150,X=i=>50+i*80,z=Y(0);
+ return `<svg viewBox="0 0 960 200" style="width:100%;max-height:260px"><line x1="40" x2="950" y1="${z}" y2="${z}" stroke="var(--mut)" stroke-dasharray="4 4"/><polyline points="${R.map((x,i)=>X(i)+','+Y(x.c)).join(' ')}" fill="none" stroke="#1f9d5a" stroke-width="3" stroke-linejoin="round"/>${R.map((x,i)=>`<circle cx="${X(i)}" cy="${Y(x.c)}" r="4.5" fill="${x.c<0?'#ee6a52':'#1f9d5a'}"><title>M${x.m}: ${x.u} units · ${PKR(x.r)} · cash ${PKR(x.c)}</title></circle><text x="${X(i)-8}" y="194">M${x.m}</text>`).join('')}<text x="2" y="${z+4}">0</text></svg>`}
+const FT={
+biz(){const b=S.fin,e=econ(),cash=cashBal(),run=e.res<0?cash/-e.res:null;return `<div class="grid g2"><div class="pnl"><b>Bill of materials (per unit)</b><table><tr><th>Item</th><th>Qty</th><th>PKR</th><th></th></tr>${b.bom.map((x,i)=>`<tr><td>${x.n}</td><td><input type="number" style="width:60px" value="${x.q}" onchange="fb(${i},'q',this.value)"></td><td><input type="number" style="width:90px" value="${x.p}" onchange="fb(${i},'p',this.value)"></td><td><button class="btn sm soft" onclick="fdel('bom',${i})">${ic('x',12)}</button></td></tr>`).join('')}</table><div class="row"><b>Total</b><b>${PKR(e.bom)}</b></div><button class="btn sm soft" onclick="addBom()">${ic('plus',14)} ${t('Add item')}</button></div>
+ <div class="pnl"><b>Price and per-unit costs</b><div class="grid g3">${inN('Selling price',b.price,"fs('price',this.value)")}${inN('Installation fee charged',b.instFee,"fs('instFee',this.value)")}${inN('Installation cost to us',b.instCost,"fs('instCost',this.value)")}${inN('Warranty allowance (% of price)',b.warr,"fs('warr',this.value)")}${inN('Dealer commission (% of price)',b.comm,"fs('comm',this.value)")}${inN('Planned units / month',b.units,"fs('units',this.value)")}</div></div></div>
+ <div class="grid g4" style="margin:14px 0">${kp('Variable cost',PKR(e.vc))}${kp('Contribution/unit',PKR(e.cu),e.cu<=0)}${kp('Margin',e.mg.toFixed(0)+'%',e.cu<=0)}${kp('Break-even units',e.be==null?'—':e.be+' / month')}${kp('Monthly result',PKR(e.res),e.res<0)}${kp('Runway',run==null?(e.res>=0?'self-funding at plan':'—'):run.toFixed(1)+' mo')}</div>
+ <div class="grid g2"><div class="pnl"><b>Monthly fixed costs</b>${b.fixed.map((x,i)=>`<div class="row"><span>${x.n}</span><span class="acts"><input type="number" style="width:100px" value="${x.a}" onchange="ff(${i},this.value)"><button class="btn sm soft" onclick="fdel('fixed',${i})">${ic('x',12)}</button></span></div>`).join('')}<div class="row"><b>Total</b><b>${PKR(e.fx)}</b></div><button class="btn sm soft" onclick="addFix()">${ic('plus',14)} ${t('Add item')}</button></div>
+ <div class="pnl"><b>Price sensitivity</b><table><tr><th>${t('Selling price')}</th><th>${t('Contribution/unit')}</th><th>${t('Break-even units')}</th><th>${t('Monthly result')}</th></tr>${[-2000,-1000,0,1000,2000].map(d=>{const x=econ(b.price+d);return `<tr style="${d==0?'font-weight:700':''}"><td>${PKR(b.price+d)}</td><td class="${x.cu<=0?'neg':''}">${PKR(x.cu)}</td><td>${x.be==null?'—':x.be}</td><td class="${x.res<0?'neg':''}">${PKR(x.res)}</td></tr>`}).join('')}</table><small style="color:var(--mut)">Contribution is not profit: it must also cover fixed costs, support, tax and founder time. Test the price with real customers.</small></div></div>
+ ${(()=>{const P=proj();return `<div class="pnl" style="margin-top:14px"><b style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">${t('Cash flow projection (12 mo)')}<span style="width:180px">${inN('Monthly growth (%)',b.grow,"fs('grow',this.value)")}</span></b><div class="grid g4" style="margin:10px 0">${kp('Break-even month',P.beM?'M'+P.beM:'—')}${kp('Funding needed',PKR(Math.max(0,-P.low)),P.low<0)}${kp('Cash after 12 months',PKR(P.R[11].c),P.R[11].c<0)}${kp('Units in month 12',P.R[11].u)}</div>${projSvg(P.R)}<small style="color:var(--mut)">${t('Starts from the ledger cash balance. Units grow by the monthly rate from the planned units; each month adds units × contribution − fixed costs. Funding needed = lowest cash point below zero.')}</small></div>`})()}`},
+led(){const b=S.fin,inc=sumTx(x=>x.ty=='in'),exp=sumTx(x=>x.ty=='out'),mo=today().slice(0,7),mn=sumTx(x=>x.d.startsWith(mo)&&x.ty=='in')-sumTx(x=>x.d.startsWith(mo)&&x.ty=='out'),list=[...b.tx].sort((p,q)=>q.d.localeCompare(p.d)).slice(0,25);
+ return `<div class="grid g4">${kp('Cash balance',PKR(cashBal()),cashBal()<0)}${kp('Income',PKR(inc))}${kp('Expense',PKR(exp))}${kp('Net',PKR(mn),mn<0)}</div><small style="color:var(--mut)">Net = this month. No loans or interest are modelled: funding is capital, grants, prizes and customer advances.</small>
+ <div class="grid g2" style="margin-top:14px"><div class="pnl"><b style="display:flex;justify-content:space-between;align-items:center">${t('Income')} / ${t('Expense')}<span class="acts"><button class="btn sm" onclick="addTx()">${ic('plus',14)} ${t('Add entry')}</button><button class="btn sm soft" onclick="txCsv()">${ic('download',14)}</button></span></b>${inN('Opening balance (PKR)',b.cash0,"fs('cash0',this.value)")}<div style="margin-top:8px">${list.map(x=>`<div class="row"><span><b class="${x.ty=='out'?'neg':''}">${x.ty=='in'?'+':'−'}${PKR(x.a)}</b><br><small>${x.d} · ${x.c}${x.n?' · '+x.n:''}</small></span><button class="btn sm soft" onclick="txDel(${x.id})">${ic('trash',14)}</button></div>`).join('')||`<small>${t('No entries yet')}</small>`}</div></div>
+ <div class="pnl"><b>${t('Budget')} / ${t('Actual')}</b>${FIN_OUT.map(c=>{const a=sumTx(x=>x.ty=='out'&&x.c==c),bu=b.budget[c]||0,p=bu?a/bu*100:(a?100:0);return `<div style="margin-bottom:10px"><div class="row" style="border:none;padding:2px 0"><span>${c}</span><span class="acts"><input type="number" style="width:90px" value="${bu}" onchange="fbud('${c}',this.value)"><small class="${bu&&a>bu?'neg':''}">${PKR(a)}</small></span></div><div class="bar"><i style="width:${cl(p,0,100)}%;${bu&&a>bu?'background:#ee6a52':''}"></i></div></div>`}).join('')}<small style="color:var(--mut)">${t('Budget')}: total for the project, per category.</small></div></div>
+ <div class="pnl" style="margin-top:14px"><b>${t('Income')} / ${t('Expense')} (6 mo)</b>${finBars()}<small style="color:var(--mut)">■ ${t('Income')} · ■ ${t('Expense')}</small></div>`},
+roi(){const f=S.fin.farm,c=S.set.cost,sys=S.fin.price+S.fin.instFee,B=[['Water',f.water*f.wsave/100/1000*c],['Pump energy',f.kw*f.hrs*30*f.esave/100*f.tar],['Labour',f.lab*f.wage],['Yield gain',f.rev*f.up/100*f.seas/12]],up=f.upkeep/12,tot=B.reduce((a,x)=>a+x[1],0)-up,pb=tot>0?sys/tot:null,net=tot*12*f.life-sys,mx=Math.max(1,...B.map(x=>x[1])),saved=S.fields.reduce((a,x)=>a+x.saved,0);
+ return `<small style="color:var(--mut);line-height:1.7">What one farm gains from the system, per month. Every input is an assumption until it is measured in the pilot. Yield gain is the least certain number: show it separately.</small>
+ <div class="grid g4" style="margin:10px 0">${inN('Water used / month (L)',f.water,"fm('water',this.value)")}${inN('Water saved (%)',f.wsave,"fm('wsave',this.value)")}${inN('Water cost per 1000 L (PKR)',c,"S.set.cost=NUM(this.value);save();finRender()")}${inN('Pump power (kW)',f.kw,"fm('kw',this.value)")}${inN('Pump hours / day',f.hrs,"fm('hrs',this.value)")}${inN('Pump energy saved (%)',f.esave,"fm('esave',this.value)")}${inN('Electricity tariff (PKR/kWh)',f.tar,"fm('tar',this.value)")}${inN('Labour days saved / month',f.lab,"fm('lab',this.value)")}${inN('Wage per day (PKR)',f.wage,"fm('wage',this.value)")}${inN('Crop revenue / season (PKR)',f.rev,"fm('rev',this.value)")}${inN('Yield gain (%)',f.up,"fm('up',this.value)")}${inN('Seasons / year',f.seas,"fm('seas',this.value)")}${inN('Upkeep / year (PKR)',f.upkeep,"fm('upkeep',this.value)")}${inN('System life (years)',f.life,"fm('life',this.value)")}</div>
+ <div class="grid g4">${kp('Net benefit / month',PKR(tot),tot<=0)}${kp('Payback (months)',pb==null?'—':pb.toFixed(1))}${kp('Net over system life',PKR(net),net<0)}${kp('ROI',sys?(net/sys*100).toFixed(0)+'%':'—',net<0)}</div>
+ <div class="pnl" style="margin-top:14px"><b>Where the benefit comes from (PKR / month)</b>${B.map(x=>`<div style="margin-bottom:8px"><div class="row" style="border:none;padding:2px 0"><span>${x[0]}</span><b>${PKR(x[1])}</b></div><div class="bar"><i style="width:${x[1]/mx*100}%"></i></div></div>`).join('')}<div class="row"><span>Upkeep (sensor/battery replacement)</span><b class="neg">−${PKR(up)}</b></div><small style="color:var(--mut)">${t('Water saved')} (${t(S.feed)}): ${saved.toFixed(0)} L. This is simulated until a real feed is connected; use only measured values in the final report. System cost used: ${PKR(sys)} (price + installation fee).</small></div>`}};
+function finRender(){const el=$('#fin');if(!el)return;el.innerHTML=`<h3><span class="t">${ic('calendar',18)} ${t('Finance')}</span><span class="seg">${[['biz','Unit economics'],['led','Ledger & budget'],['roi','Farmer ROI']].map(([k,n])=>`<button class="${S.fin.tab==k?'on':''}" onclick="ftab('${k}')">${t(n)}</button>`).join('')}</span></h3><small style="color:var(--mut);display:block;margin-bottom:12px">Default numbers are illustrative placeholders (from the project deck), not supplier quotes. Replace them with real quotes and interview data.</small>${FT[S.fin.tab]()}`}
+/* ---------- render (structure only; runs on user actions, never on tick) ---------- */
+const NAV=[['dash','home','Dashboard'],['irr','drop','Irrigation'],['farm','pin','Fields & Sensors'],['ug','layers','Soil & Water'],['net','radio','Network & Power'],['cam','camera','Cameras'],['an','chart','Analytics'],['log','list','Data Log'],['al','bell','Alerts'],['set','sliders','Settings']];
+const NAVG=[['Monitor',['dash','ug','cam','al']],['Control',['irr','farm','net']],['Business',['an','log']],['System',['set']]];
+function render(){const L=['ur','ps','pa','sd'].includes(S.set.lang);document.documentElement.lang=S.set.lang;document.documentElement.dir=L?'rtl':'ltr';document.body.dataset.theme=S.set.theme;if(S.f>=S.fields.length)S.f=0;
+ $('#lg').innerHTML=ic('sprout',24);const NL=n=>`<a class="${n[0]==S.view?'on':''}" onclick="S.view='${n[0]}';render()" aria-label="${t(n[2])}">${ic(n[1],20)} <span>${t(n[2])}</span>${n[0]=='al'?'<span class="badge" data-b="badge"></span>':''}</a>`;
+ $('#nav').innerHTML=NAVG.map(([g,ks])=>`<div class="ngl">${t(g)}</div>`+ks.map(k=>NL(NAV.find(n=>n[0]==k))).join('')).join('');$('#offl').textContent=t('You are offline — showing cached data. LoRa/LAN devices keep working.');
+ $('#app').innerHTML=V[S.view]();document.title='AgroSmart – '+t(NAV.find(n=>n[0]==S.view)[2]);if(S.view=='an')finRender();if(S.view=='net'){solarCalc();lbCalc()}upd();window.scrollTo(0,0)}
+document.addEventListener('mousemove',e=>{const s=e.target.closest&&e.target.closest('.ch'),tp=$('#tip');if(!s){tp.style.opacity=0;return}const r=s.getBoundingClientRect(),d=s.dataset.d.split(','),i=cl(Math.round((e.clientX-r.left)/r.width*(d.length-1)),0,d.length-1);tp.textContent=d[i]+s.dataset.u;tp.style.left=e.clientX+12+'px';tp.style.top=e.clientY-34+'px';tp.style.opacity=1});
+if(!Object.keys(S.daily).length)[420,380,450,390,410,360].forEach((u,i)=>{const d=new Date();d.setDate(d.getDate()-6+i);S.daily[dkey(d)]={u,s:u*svR(),demo:1}});
+addEventListener('online',()=>{document.body.classList.remove('offline');poll();fetchAll()});addEventListener('offline',()=>{document.body.classList.add('offline');S.feed='Offline (cached)';upd()});if(!navigator.onLine)document.body.classList.add('offline');
+/* ---------- v5.1: MQTT live link — ESP32 (real or Wokwi-simulated) ⇄ public broker ⇄ this app ---------- */
+[['mqOn',false],['mqUrl','wss://broker.hivemq.com:8884/mqtt'],['mqTop','agrosmart/pieas-demo-1']].forEach(([k,v])=>{if(S.set[k]==null)S.set[k]=v});
+const MQ={c:null,st:'Off',last:0,keys:new Set(),led:{}};
+const mqP=()=>(S.set.mqTop||'agrosmart/pieas-demo-1').trim().replace(/\/+$/,'');
+const mqLive=()=>!!(MQ.c&&MQ.c.connected&&Date.now()-MQ.last<15000);
+const mqLoad=()=>window.mqtt?Promise.resolve():new Promise((ok,no)=>{const e=document.createElement('script');e.src='https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js';e.onload=ok;e.onerror=no;document.head.appendChild(e)});
+function mqStop(){if(MQ.c){try{MQ.c.end(true)}catch(e){}MQ.c=null}MQ.st='Off'}
+async function mqStart(){mqStop();if(!S.set.mqOn){upd();return}MQ.st='Connecting…';upd();
+ try{await mqLoad()}catch(e){MQ.st='MQTT library did not load — check the internet connection';upd();return}
+ const p=mqP(),c=MQ.c=mqtt.connect(S.set.mqUrl,{clientId:'agrosmart-web-'+Math.random().toString(16).slice(2,10),reconnectPeriod:3000,connectTimeout:8000,clean:true});
+ c.on('connect',()=>{MQ.st='Connected';c.subscribe([p+'/data',p+'/ack']);S.fields.forEach(mqPub);upd()});
+ c.on('reconnect',()=>{MQ.st='Reconnecting…';upd()});
+ c.on('offline',()=>{MQ.st='Offline — retrying';upd()});
+ c.on('error',e=>{MQ.st='Error: '+e.message;upd()});
+ c.on('message',(tp,b)=>{let j;try{j=JSON.parse(b.toString())}catch(e){return}if(!j||typeof j!='object')return;
+  if(tp==p+'/ack'){Object.assign(MQ.led,j.fields||j);upd();return}
+  const F=j.fields||j;Object.keys(F).forEach(k=>{if(F[k]&&typeof F[k]=='object'){MQ.keys.add(k);delete F[k].pump}});   // the app decides the pump; device data never overrides it
+  MQ.last=Date.now();feed(j,'wifi');S.feed='Live feed';upd()})}
+function mqPub(f){if(MQ.c&&MQ.c.connected)MQ.c.publish(mqP()+'/cmd/'+f.key,JSON.stringify({field:f.key,pump:!!f.pump}),{qos:1,retain:true})}
+function mqToggle(){S.set.mqOn=!S.set.mqOn;save();render();mqStart()}
+B.mqst=()=>{let x=MQ.st;if(MQ.c&&MQ.c.connected)x+=MQ.last?' · last data '+ago(MQ.last):' · waiting for ESP32 data on '+mqP()+'/data';
+ const l=Object.entries(MQ.led).map(([k,v])=>'Field '+k+' pump LED '+(v&&v.led?'ON':'OFF')).join(', ');return l?x+' · ESP32 confirms: '+l:x};
+render();fetchAll();poll();mqStart();setInterval(tick,2500);setInterval(poll,5000);setInterval(fetchAll,600000);setInterval(save,20000);
+</script></body></html>
